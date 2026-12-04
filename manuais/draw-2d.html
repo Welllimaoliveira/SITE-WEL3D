@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta Draw 2D da WellTec3D: instalação, ativação e uso.">
+  <title>Manual Draw 2D | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/exportar-dwg.png" alt=""></div>
+        <div>
+          <small>MANUAL · NAVISWORKS · AUTOCAD · DXF</small>
+          <h1>Draw 2D</h1>
+          <p>Gere vistas 2D limpas do modelo (planta, elevações, isométricas e câmera) e mande direto para o AutoCAD ou salve em DXF. Inclui envio da seleção 3D para o CAD e exportação de coordenadas.</p>
+          <div class="manual-meta"><span>Navisworks Manage/Simulate 2025 e 2026</span><span>AutoCAD 2023 a 2026</span><span>Versão 1.2.10</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=draw-2d">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#video">Vídeo de demonstração</a>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#uso">Painel Draw 2D (vistas)</a>
+          <a href="#sel3d">Sel. 3D > CAD e Exportar Coordenadas</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="video">
+          <h2><span class="num">01</span>Vídeo de demonstração</h2>
+          <video controls preload="metadata"><source src="../assets/videos/draw-2d.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>
+        </section>
+        <section id="requisitos">
+          <h2><span class="num">02</span>Requisitos</h2>
+          <ul>
+          <li>Autodesk <b>Navisworks Manage ou Simulate 2025 ou 2026</b>.</li>
+          <li>Para enviar ao AutoCAD: <b>AutoCAD 2023, 2024, 2025 ou 2026</b> aberto com um desenho. Sem AutoCAD, você ainda pode salvar em DXF.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">03</span>Instalação</h2>
+          <ol class="manual-steps"><li>Feche o Navisworks e o AutoCAD.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_Draw2D_Setup_v1.2.10.exe</code>.</li><li>Conclua a instalação. Ela coloca o Draw 2D no Navisworks 2025/2026 e o importador que leva os desenhos ao AutoCAD.</li><li>Abra o Navisworks: no menu <b>Add-Ins</b> aparecem <b>Draw 2D</b>, <b>Sel. 3D &gt; CAD</b> e <b>Exportar Coordenadas</b>.</li></ol>
+        </section>
+        <section id="uso">
+          <h2><span class="num">04</span>Painel Draw 2D (vistas)</h2>
+          <p>Abra pelo <b>Add-Ins &gt; Draw 2D</b> ou pelo atalho <kbd>Ctrl+Shift+D</kbd>. O painel guarda uma lista de <b>vistas</b>; cada vista tem a sua <b>DrawList</b> (o conjunto de objetos que ela desenha).</p>
+          <ol class="manual-steps"><li>Clique em <b>＋ Nova vista ▾</b> e escolha o tipo: Planta (vista de cima), Elevação Norte/Sul/Leste/Oeste, Isométrica NE/NO/SE/SO ou Câmera atual do Navis.</li><li>Defina o conteúdo: selecione objetos no Navisworks e clique em <b>+ Adicionar</b> para montar a DrawList. Vazia, a vista usa a seleção atual ou tudo que está visível.</li><li>Clique em <b>👁 Gerar pré-visualização</b> (ou duplo clique na vista) para ver o desenho.</li><li>Clique em <b>➜ Enviar ao AutoCAD</b> e, no AutoCAD, clique o ponto de inserção. Ou use <b>Salvar DXF...</b>.</li><li>Para mandar várias vistas de uma vez, use <b>Enviar todas</b>.</li></ol>
+          <h3>Configurar a vista (⚙ Configurar)</h3>
+          <table class="manual-table"><thead><tr><th>Opção</th><th>O que faz</th></tr></thead><tbody><tr><td>Escala 1:</td><td>Escala do desenho enviado.</td></tr><tr><td>Limpeza</td><td>Bruto (toda aresta da malha), Limpo, <b>Bem limpo (recomendado)</b> ou Mais leve.</td></tr><tr><td>Linhas ocultas</td><td>Esconde o que está embaixo de outra peça.</td></tr><tr><td>Suavizar (arcos)</td><td>Polígonos viram círculos e arcos de verdade.</td></tr><tr><td>Faixa / Cortar / limitar</td><td>Desenha só uma faixa de altura ou respeita a caixa de corte do Navisworks.</td></tr><tr><td>Separar layers por categoria</td><td>Cada categoria do modelo vai para um layer próprio no CAD.</td></tr><tr><td>Simbologia</td><td>Insere símbolos dos instrumentos (TAG), tabela de instrumentos ao lado da planta, bandeirola de gate e chamada de equipamentos.</td></tr><tr><td>Rodar OVERKILL</td><td>Limpa linhas sobrepostas no AutoCAD depois de inserir.</td></tr></tbody></table>
+          <p>As vistas criam conjuntos de seleção no Navisworks (pasta em <b>Sets</b>), então ficam salvas junto com o arquivo NWF.</p>
+        </section>
+        <section id="sel3d">
+          <h2><span class="num">05</span>Sel. 3D > CAD e Exportar Coordenadas</h2>
+          <h3>Sel. 3D &gt; CAD</h3>
+          <p>Selecione objetos no Navisworks e use <b>Add-Ins &gt; Sel. 3D &gt; CAD</b> (atalho <kbd>Ctrl+Shift+C</kbd>). A seleção vai para o AutoCAD aberto como desenho 2D editável.</p>
+          <h3>Exportar Coordenadas</h3>
+          <ol class="manual-steps"><li>Selecione zonas, grupos ou objetos na árvore do Navisworks.</li><li>Use <b>Add-Ins &gt; Exportar Coordenadas</b>.</li><li>Escolha a referência: <b>Item</b> (nome exibido na árvore) ou <b>Name</b> (nome interno).</li><li>Salve o CSV com referência, X, Y e Z (centro de cada objeto).</li></ol>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">06</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar o Draw 2D (painel, Sel. 3D > CAD ou Exportar Coordenadas), aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: a ferramenta fica liberada e o teste já está contando.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">07</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>"O AutoCAD não aceitou o envio agora"</summary><p>Deixe o AutoCAD aberto com um desenho ativo, sem comando em andamento (Esc duas vezes), e envie de novo. Se preferir, salve em DXF e abra no AutoCAD.</p></details><details><summary>"Nada para desenhar nesta vista"</summary><p>Confira a DrawList da vista, os itens ocultos no Navisworks e a faixa/corte configurados.</p></details><details><summary>O desenho ficou pesado</summary><p>Use a limpeza "Bem limpo" ou "Mais leve" e marque Suavizar (arcos).</p></details><details><summary>Símbolos de instrumentos não aparecem como blocos</summary><p>Os símbolos usam uma biblioteca de blocos. Se precisar da sua biblioteca, fale com o suporte.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">08</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20Draw%202D." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Navisworks e do AutoCAD e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · Draw 2D v1.2.10 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>

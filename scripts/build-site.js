@@ -18,7 +18,8 @@ const publicFiles = [
 ];
 
 const assetDirectories = [
-  "assets"
+  "assets",
+  "manuais"
 ];
 
 for (const directory of [dist, publicDir]) {

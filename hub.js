@@ -50,6 +50,7 @@
       el("small", {}, product.platform),
       el("h3", {}, product.name),
       el("p", {}, product.summary),
+      product.manual ? el("a", { class: "product-manual", href: product.manual, target: "_blank", rel: "noopener" }, "Ver manual ↗") : null,
       selectable && product.stage === "breve"
         ? el("a", { class: "pick-button soon", href: whatsappLink(`Olá Wellinson, quero ser avisado quando a ferramenta ${product.name} da WellTec3D estiver disponível.`), target: "_blank", rel: "noopener" }, "Avise-me quando lançar ↗")
         : selectable
@@ -183,6 +184,9 @@
       actions.append(el("a", { class: "button button-primary", href: `/api/download?product=${encodeURIComponent(p.id)}` }, "Baixar instalador ", el("span", {}, "↓")));
     } else if (active) {
       actions.append(el("span", { class: "button button-disabled" }, "Instalador em preparação"));
+    }
+    if (p.manual) {
+      actions.append(el("a", { class: "button button-outline", href: p.manual, target: "_blank", rel: "noopener" }, "Manual"));
     }
     if (license.plan !== "paid") {
       actions.append(el("a", { class: `button ${active ? "button-outline" : "button-primary"} whatsapp-button`, href: whatsappLink(buyText), target: "_blank", rel: "noopener" }, active ? "Quero comprar" : "Adquirir licença ↗"));

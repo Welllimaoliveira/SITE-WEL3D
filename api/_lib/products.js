@@ -16,6 +16,7 @@ const PRODUCTS = [
     video: "assets/videos/arvore-projeto.mp4",
     installer: "arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe",
     version: "1.1.0",
+    manual: "manuais/arvore-projeto.html",
     stage: "pronto"
   },
   {
@@ -28,6 +29,7 @@ const PRODUCTS = [
     video: "assets/videos/roda-cabos.mp4",
     installer: "Roda_cabos/WellTec3D_RodaCabos_Setup_v1.1.8.exe",
     version: "1.1.8",
+    manual: "manuais/roda-cabos.html",
     stage: "pronto"
   },
   {
@@ -40,6 +42,7 @@ const PRODUCTS = [
     video: "assets/videos/draw-2d.mp4",
     installer: "draw-2d/WellTec3D_Draw2D_Setup_v1.2.10.exe",
     version: "1.2.10",
+    manual: "manuais/draw-2d.html",
     stage: "pronto"
   },
   {
@@ -52,6 +55,7 @@ const PRODUCTS = [
     video: "assets/videos/enviando-geometria-revit.mp4",
     installer: "revit-navisworks/WellTec3D_ModelFlow_Setup_v1.2.8.exe",
     version: "1.2.8",
+    manual: "manuais/revit-navisworks.html",
     stage: "pronto"
   },
   {

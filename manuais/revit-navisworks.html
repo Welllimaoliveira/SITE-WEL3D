@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta ModelFlow · Navisworks → Revit da WellTec3D: instalação, ativação e uso.">
+  <title>Manual ModelFlow · Navisworks → Revit | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/revit-navisworks.png" alt=""></div>
+        <div>
+          <small>MANUAL · NAVISWORKS · REVIT · C#</small>
+          <h1>ModelFlow · Navisworks → Revit</h1>
+          <p>Envie geometria, linhas de rota, estruturas, instrumentos e pontos do Navisworks direto para o projeto Revit aberto, sem remodelar. E mande a seleção do Revit de volta para o Navisworks.</p>
+          <div class="manual-meta"><span>Navisworks 2025 e 2026</span><span>Revit 2025 e 2026</span><span>Versão 1.2.8</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=revit-navisworks">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#video">Vídeo de demonstração</a>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#ordem">Ordem certa para usar</a>
+          <a href="#uso">Botões e o que cada um faz</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="video">
+          <h2><span class="num">01</span>Vídeo de demonstração</h2>
+          <video controls preload="metadata"><source src="../assets/videos/enviando-geometria-revit.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>
+        </section>
+        <section id="requisitos">
+          <h2><span class="num">02</span>Requisitos</h2>
+          <ul>
+          <li>Autodesk <b>Navisworks Manage ou Simulate</b> e <b>Revit</b> da <b>mesma versão</b>: 2025 com 2025, ou 2026 com 2026.</li>
+          <li>Os dois programas abertos no mesmo computador.</li>
+          <li>Para <b>Enviar instrumentos</b>: a família <code>INSTRUMENTO-GENERICO</code> carregada no projeto Revit.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">03</span>Instalação</h2>
+          <ol class="manual-steps"><li>Feche o Revit e o Navisworks (o instalador avisa se algum estiver aberto).</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_ModelFlow_Setup_v1.2.8.exe</code>.</li><li>Conclua a instalação. Ela coloca o ModelFlow no Navisworks 2025/2026 e o add-in no Revit 2025/2026.</li><li>No Navisworks aparece a aba <b>ModelFlow_WellTec3D</b>. No Revit, a aba <b>Suplementos (Add-Ins)</b> ganha o painel <b>ModelFlow</b>.</li><li>Na primeira vez que abrir o Revit, ele pergunta se carrega o add-in: clique em <b>Sempre carregar</b>.</li></ol>
+        </section>
+        <section id="ordem">
+          <h2><span class="num">04</span>Ordem certa para usar</h2>
+          <ol class="manual-steps"><li>Abra <b>primeiro o Revit</b> e o projeto de destino (a tela inicial não basta: precisa ter um projeto ativo).</li><li>Abra o <b>Navisworks</b> da mesma versão e o modelo.</li><li>Selecione os itens no Navisworks (vista 3D ou Selection Tree) e clique no botão desejado.</li><li>Acompanhe a barra de progresso e confira o resultado no Revit.</li></ol>
+        <div class="manual-note warn"><b>Importante</b>Mantenha o Revit aberto com o projeto de destino ativo durante toda a transferência.</div>
+        </section>
+        <section id="uso">
+          <h2><span class="num">05</span>Botões e o que cada um faz</h2>
+          <table class="manual-table"><thead><tr><th>Botão (Navisworks)</th><th>O que faz no Revit</th></tr></thead><tbody><tr><td>Enviar geometria</td><td>Cria a geometria selecionada como DirectShape (Modelos Genéricos). Pergunta se combina tudo em uma peça por lote ou mantém cada item separado.</td></tr><tr><td>Enviar linhas de rota</td><td>Estima a linha de centro de cada item (tubos, eletrodutos, leitos) e cria como Linha de Modelo.</td></tr><tr><td>Enviar estrutura</td><td>Decide entre caixa (viga, pilar, laje) ou cilindro (tubo, vaso, tanque) e cria um sólido simplificado. Ótimo a partir de nuvem de pontos. Envie uma peça isolada por vez.</td></tr><tr><td>Enviar instrumentos</td><td>Posiciona um <code>INSTRUMENTO-GENERICO</code> na posição de cada item. Antes, você escolhe qual propriedade do Navisworks vira o Tag. Nunca duplica Tag: se já existe, só reposiciona.</td></tr><tr><td>Enviar pontos</td><td>Envia os pontos da medição atual (Review &gt; Measure &gt; Point to Point). O Revit cria marcadores de 10 mm.</td></tr></tbody></table>
+          <h3>Do Revit para o Navisworks</h3>
+          <p>No Revit, selecione elementos e clique em <b>Suplementos &gt; ModelFlow &gt; Enviar seleção para Navis</b>. Eles são exportados e anexados no Navisworks aberto, na mesma coordenada compartilhada.</p>
+          <h3>Combinar ou não combinar (Enviar geometria)</h3>
+          <table class="manual-table"><thead><tr><th>Opção</th><th>Quando usar</th></tr></thead><tbody><tr><td>Combinar</td><td>Referência visual e seleções grandes; fica mais organizado e leve.</td></tr><tr><td>Não combinar</td><td>Quando você precisa selecionar, ocultar ou apagar peças individualmente no Revit.</td></tr></tbody></table>
+          <div class="manual-note"><b>Modelos grandes</b>A transferência é dividida em lotes de até 100.000 triângulos. Mesmo combinando, podem ser criados vários DirectShapes. O botão Cancelar para no próximo ponto seguro; lotes já enviados ficam no Revit.</div>
+          <p>A geometria enviada é uma <b>referência coordenada</b>: ela não vira parede, tubo ou família paramétrica automaticamente.</p>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">06</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar um botão do ModelFlow no Navisworks, aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: a ferramenta fica liberada e o teste já está contando.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">07</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>"O Revit não respondeu"</summary><p>Abra o Revit, abra um projeto e só depois use o botão no Navisworks. Confirme que os dois são da mesma versão.</p></details><details><summary>A geometria apareceu em outro lugar</summary><p>Confira unidades, ponto de origem e coordenadas compartilhadas entre o modelo do Navisworks e o projeto Revit.</p></details><details><summary>"A família INSTRUMENTO-GENERICO não está carregada"</summary><p>Carregue essa família no projeto Revit antes de usar Enviar instrumentos.</p></details><details><summary>O Revit ficou lento</summary><p>Envie seleções menores ou use a opção Combinar.</p></details><details><summary>Os botões não aparecem</summary><p>Feche e abra o Navisworks. Confirme que a instalação terminou e que é a versão 2025 ou 2026.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">08</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20ModelFlow%20%C2%B7%20Navisworks%20%E2%86%92%20Revit." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Navisworks e do Revit e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · ModelFlow · Navisworks → Revit v1.2.8 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>

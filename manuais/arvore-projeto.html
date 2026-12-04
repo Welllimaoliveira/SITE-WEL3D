@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta Árvore do Projeto da WellTec3D: instalação, ativação e uso.">
+  <title>Manual Árvore do Projeto | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/arvore-projeto.png" alt=""></div>
+        <div>
+          <small>MANUAL · REVIT · C# · ORGANIZAÇÃO DE PROJETO</small>
+          <h1>Árvore do Projeto</h1>
+          <p>Veja todas as famílias do projeto organizadas por disciplina, com cada elemento identificado pelo TAG. Busque, selecione e dê zoom em qualquer item sem caçar no modelo.</p>
+          <div class="manual-meta"><span>Revit 2025 e 2026</span><span>Requer pyRevit</span><span>Versão 1.1.0</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=arvore-projeto">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#video">Vídeo de demonstração</a>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#uso">Como usar</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="video">
+          <h2><span class="num">01</span>Vídeo de demonstração</h2>
+          <video controls preload="metadata"><source src="../assets/videos/arvore-projeto.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>
+        </section>
+        <section id="requisitos">
+          <h2><span class="num">02</span>Requisitos</h2>
+          <ul>
+          <li>Autodesk <b>Revit 2025 ou 2026</b>.</li>
+          <li><b>pyRevit</b> instalado e carregado no Revit (a ferramenta aparece na faixa do pyRevit). Se ainda não tem, baixe gratuitamente em <a href="https://github.com/pyrevitlabs/pyRevit/releases" target="_blank" rel="noopener">github.com/pyrevitlabs/pyRevit</a>.</li>
+          <li>Internet no momento da ativação.</li>
+          <li>Não precisa de administrador: tudo é instalado só para o seu usuário do Windows.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">03</span>Instalação</h2>
+          <ol class="manual-steps"><li>Feche o Revit.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe</code>.</li><li>Mantenha o caminho padrão e conclua a instalação.</li><li>Abra o Revit e um projeto.</li><li>Na faixa do pyRevit, abra a aba <b>Weltec3D</b>, painel <b>Automacao</b>, e clique em <b>Árvore do Projeto</b>.</li></ol>
+        </section>
+        <section id="uso">
+          <h2><span class="num">04</span>Como usar</h2>
+          <p>A janela mostra as <b>famílias agrupadas por disciplina</b>. Abrindo cada grupo, os elementos aparecem pelo <b>TAG</b>.</p>
+          <table class="manual-table"><thead><tr><th>Botão</th><th>O que faz</th></tr></thead><tbody><tr><td>Buscar</td><td>Filtra a árvore. Digite parte do TAG, família, item, planta ou tipo e clique em Buscar.</td></tr><tr><td>Selecionar</td><td>Seleciona no Revit os elementos marcados na árvore.</td></tr><tr><td>Selecionar grupo</td><td>Seleciona no Revit todos os elementos do grupo marcado.</td></tr><tr><td>Zoom seguro</td><td>Aproxima a vista ativa nos elementos marcados, sem mudar de vista.</td></tr><tr><td>Recolher</td><td>Fecha todos os grupos da árvore.</td></tr><tr><td>Atualizar</td><td>Lê o modelo de novo (use depois de criar, apagar ou editar elementos).</td></tr><tr><td>Fechar</td><td>Fecha a janela.</td></tr></tbody></table>
+          <p>Dica: o <b>duplo clique</b> em um elemento também dá zoom nele.</p>
+          <h3>Parâmetros que a árvore lê</h3>
+          <table class="manual-table"><thead><tr><th>Informação</th><th>Parâmetros procurados no elemento</th></tr></thead><tbody><tr><td>Disciplina</td><td><code>DISCIPLINA</code> ou <code>A1_DISCIPLINA</code> (sem valor, vai para "SEM DISCIPLINA")</td></tr><tr><td>TAG</td><td><code>TAG</code> ou <code>A1_TAG</code></td></tr><tr><td>Item</td><td><code>ITEM</code></td></tr><tr><td>Planta</td><td><code>N° PLANTA</code> ou <code>PLANTA</code></td></tr></tbody></table>
+          <div class="manual-note"><b>Dica</b>Quanto mais completos esses parâmetros, mais útil fica a árvore. Elementos sem TAG aparecem como "SEM TAG - ID" seguido do ID do elemento no Revit.</div>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">05</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar a Árvore do Projeto, aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: o título da janela da Árvore do Projeto mostra quantos dias faltam no teste.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">06</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>O botão não aparece no Revit</summary><p>Confira se o pyRevit está carregado (aba pyRevit visível). Depois use pyRevit &gt; Reload, ou feche e abra o Revit.</p></details><details><summary>Aparece "Abra um projeto do Revit"</summary><p>A ferramenta precisa de um projeto aberto e ativo; a tela inicial do Revit não basta.</p></details><details><summary>Criei elementos e eles não aparecem</summary><p>Clique em Atualizar para a árvore ler o modelo de novo.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">07</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20%C3%81rvore%20do%20Projeto." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Revit e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · Árvore do Projeto v1.1.0 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>

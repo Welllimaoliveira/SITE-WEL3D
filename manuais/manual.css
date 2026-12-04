@@ -1,0 +1,75 @@
+/* Manuais das ferramentas WellTec3D. Usa as variaveis e fontes de styles.css. */
+.manual-page { background: var(--bg); }
+.manual-hero { position: relative; overflow: hidden; padding: 140px 0 56px; color: white; background: radial-gradient(circle at 80% 25%, rgba(47,232,255,.12) 0, var(--graphite) 40%, var(--bg) 80%); border-bottom: 1px solid var(--line); }
+.manual-hero-inner { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+.manual-hero .manual-icon { width: 96px; height: 96px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--cyan)); border: 1px solid rgba(47,232,255,.7); box-shadow: inset 0 0 0 8px rgba(255,255,255,.08), var(--glow-cyan); }
+.manual-hero .manual-icon img { width: 66px; height: 66px; object-fit: contain; }
+.manual-hero small { color: var(--cyan); font: 500 11px var(--mono); letter-spacing: .12em; }
+.manual-hero h1 { margin: 8px 0 10px; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; }
+.manual-hero p { margin: 0; max-width: 720px; color: #a9bcc8; font-size: 16px; line-height: 1.7; }
+.manual-meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.manual-meta span { padding: 6px 10px; border: 1px solid var(--dark-line, rgba(47,232,255,.2)); color: #cfe3ee; font: 500 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.manual-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.manual-layout { display: grid; grid-template-columns: 240px 1fr; gap: 48px; padding: 56px 0 90px; }
+.manual-toc { position: sticky; top: 24px; align-self: start; display: grid; gap: 2px; }
+.manual-toc strong { margin-bottom: 10px; color: var(--cyan); font: 500 10px var(--mono); letter-spacing: .14em; }
+.manual-toc a { padding: 8px 10px; border-left: 2px solid transparent; color: #9fb4c0; font-size: 13px; }
+.manual-toc a:hover { color: white; border-left-color: var(--cyan); background: rgba(47,232,255,.05); }
+
+.manual-body { min-width: 0; color: #cddce5; font-size: 15.5px; line-height: 1.75; }
+.manual-body section { padding: 30px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+.manual-body section:first-child { padding-top: 0; }
+.manual-body h2 { margin: 0 0 14px; color: white; font-size: 24px; }
+.manual-body h2 .num { margin-right: 10px; color: var(--orange); font: 500 14px var(--mono); }
+.manual-body h3 { margin: 22px 0 8px; color: white; font-size: 17px; }
+.manual-body p { margin: 0 0 12px; }
+.manual-body ul, .manual-body ol { margin: 0 0 12px; padding-left: 22px; }
+.manual-body li { margin: 4px 0; }
+.manual-body code, .manual-body kbd { padding: 1px 6px; color: var(--cyan); background: rgba(47,232,255,.08); border: 1px solid rgba(47,232,255,.18); font: 500 13px var(--mono); }
+.manual-body b { color: white; }
+.manual-body video { width: 100%; max-height: 560px; background: #040608; border: 1px solid rgba(47,232,255,.18); }
+
+.manual-steps { list-style: none; padding: 0 !important; counter-reset: passo; display: grid; gap: 10px; }
+.manual-steps li { counter-increment: passo; position: relative; padding: 12px 14px 12px 56px; background: #0a121a; border: 1px solid var(--line); }
+.manual-steps li::before { content: counter(passo, decimal-leading-zero); position: absolute; left: 14px; top: 12px; color: var(--orange); font: 500 13px var(--mono); }
+
+.manual-table { width: 100%; margin: 6px 0 14px; border-collapse: collapse; font-size: 14px; }
+.manual-table th, .manual-table td { padding: 10px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+.manual-table th { color: var(--cyan); background: rgba(47,232,255,.06); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.manual-table td:first-child { color: white; font-weight: 700; white-space: nowrap; }
+
+.manual-note { margin: 14px 0; padding: 14px 16px; border-left: 3px solid var(--cyan); background: rgba(47,232,255,.06); }
+.manual-note.warn { border-left-color: var(--orange); background: rgba(255,147,40,.07); }
+.manual-note b:first-child { display: block; margin-bottom: 4px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.manual-note.warn b:first-child { color: var(--orange); }
+
+.manual-faq details { margin: 8px 0; padding: 12px 14px; background: #0a121a; border: 1px solid var(--line); }
+.manual-faq summary { cursor: pointer; color: white; font-weight: 700; }
+.manual-faq details p { margin: 10px 0 0; }
+
+.manual-footer { padding: 30px 0 50px; color: #7f94a3; font-size: 13px; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .manual-layout { grid-template-columns: 1fr; gap: 24px; }
+  .manual-toc { position: static; grid-template-columns: 1fr 1fr; }
+  .manual-hero-inner { grid-template-columns: 1fr; }
+  .manual-table td:first-child { white-space: normal; }
+}
+
+/* Impressao / Salvar como PDF */
+@media print {
+  body { background: white !important; color: #111 !important; }
+  body::before, .site-header, .manual-toc, .manual-actions, .manual-body video, .no-print { display: none !important; }
+  .manual-hero { padding: 0 0 16px; background: none; color: #111; border-bottom: 2px solid #111; }
+  .manual-hero h1, .manual-body h2, .manual-body h3, .manual-body b, .manual-table td:first-child { color: #111; }
+  .manual-hero p, .manual-body { color: #222; }
+  .manual-hero small, .manual-table th { color: #0b5f86; }
+  .manual-layout { display: block; padding: 16px 0; }
+  .manual-body section { break-inside: avoid-page; border-color: #ccc; }
+  .manual-steps li, .manual-faq details, .manual-note { background: none; border-color: #bbb; }
+  .manual-table th, .manual-table td { border-color: #bbb; }
+  .manual-body code, .manual-body kbd { color: #0b5f86; background: none; border-color: #bbb; }
+  .manual-faq details { display: block; }
+  .manual-faq details > *:not(summary) { display: block; }
+}

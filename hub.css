@@ -52,6 +52,8 @@ a.pick-button.soon { display: flex; align-items: center; justify-content: center
 .product-card h3 { margin: 8px 0 10px; color: white; font-size: 21px; letter-spacing: -.03em; }
 .product-card p { flex: 1; margin-bottom: 20px; color: var(--hub-text); font-size: 12px; line-height: 1.7; }
 .pick-button { min-height: 44px; padding: 0 14px; cursor: pointer; color: var(--ink); background: transparent; border: 1px solid rgba(47,232,255,.25); font: 800 10px var(--font); letter-spacing: .06em; text-transform: uppercase; transition: background .2s, border-color .2s, color .2s, box-shadow .2s; }
+.product-manual { align-self: flex-start; margin: -4px 0 12px; color: var(--cyan); font: 500 11px var(--mono); letter-spacing: .06em; text-decoration: underline; text-underline-offset: 3px; }
+.product-manual:hover { color: white; }
 .pick-button:hover { border-color: var(--orange); box-shadow: var(--glow-orange); }
 .is-selected .pick-button { color: #14090a; background: var(--orange); border-color: var(--orange); }
 .navis .pick-button { border-color: rgba(61,255,208,.3); }

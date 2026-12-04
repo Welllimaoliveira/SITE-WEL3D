@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta Roda Cabos da WellTec3D: instalação, ativação e uso.">
+  <title>Manual Roda Cabos | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/roda-cabos.png" alt=""></div>
+        <div>
+          <small>MANUAL · NAVISWORKS · ROTEAMENTO DE CABOS</small>
+          <h1>Roda Cabos</h1>
+          <p>Calcule a rota de cada cabo pela infraestrutura do modelo (leitos, eletrocalhas, eletrodutos e conexões) a partir da planilha de cabos, com comprimento, folga e gravação do resultado de volta na planilha.</p>
+          <div class="manual-meta"><span>Navisworks Manage/Simulate 2025 e 2026</span><span>Planilha Excel .xlsx</span><span>Versão 1.1.8</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=roda-cabos">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#video">Vídeo de demonstração</a>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#planilha">Planilha de cabos</a>
+          <a href="#uso">Como usar</a>
+          <a href="#config">Configuração avançada</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="video">
+          <h2><span class="num">01</span>Vídeo de demonstração</h2>
+          <video controls preload="metadata"><source src="../assets/videos/roda-cabos.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>
+        </section>
+        <section id="requisitos">
+          <h2><span class="num">02</span>Requisitos</h2>
+          <ul>
+          <li>Autodesk <b>Navisworks Manage ou Simulate 2025 ou 2026</b>.</li>
+          <li>Modelo com a infraestrutura de cabos vinda do Revit (NWC/NWD/NWF): bandejas/leitos, eletrocalhas, eletrodutos e suas conexões.</li>
+          <li>Planilha de cabos em Excel (<code>.xlsx</code>). Veja o formato abaixo.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">03</span>Instalação</h2>
+          <ol class="manual-steps"><li>Feche o Navisworks.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_RodaCabos_Setup_v1.1.8.exe</code>.</li><li>Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).</li><li>Abra o Navisworks: aparece a aba <b>Roda Cabos</b> com o botão <b>WELL_CABLE_ROUTING</b>, que abre o painel.</li></ol>
+        </section>
+        <section id="planilha">
+          <h2><span class="num">04</span>Planilha de cabos</h2>
+          <p>A planilha usa a <b>primeira aba</b>, com cabeçalho na linha 1 e um cabo por linha a partir da linha 2. As colunas de A a I você preenche; de J em diante o Roda Cabos grava os resultados.</p>
+          <table class="manual-table"><thead><tr><th>Coluna</th><th>Conteúdo</th></tr></thead><tbody><tr><td>A</td><td>TAG do cabo</td></tr><tr><td>B</td><td>Origem</td></tr><tr><td>C</td><td>Destino</td></tr><tr><td>D</td><td>Formação</td></tr><tr><td>E</td><td>Seção</td></tr><tr><td>H</td><td>Diâmetro externo (mm). Vazio: estimado pela seção</td></tr><tr><td>I</td><td>Nível de tensão</td></tr><tr><td>J / K</td><td>Gate de origem / Gate de destino (ID do elemento)</td></tr><tr><td>L</td><td>Rota (TAGs dos trechos, separados por " - ")</td></tr><tr><td>M / N</td><td>Comprimento (m) / Comprimento com folga (m)</td></tr><tr><td>O</td><td>Status</td></tr><tr><td>P</td><td>IDs dos trechos da rota</td></tr></tbody></table>
+          <div class="manual-note"><b>Formato elétrico</b>Também é aceita a lista de cabos no formato elétrico (dados a partir da linha 14); o Roda Cabos detecta o formato sozinho ao importar.</div>
+        </section>
+        <section id="uso">
+          <h2><span class="num">05</span>Como usar</h2>
+          <h3>Fluxo básico</h3>
+          <ol class="manual-steps"><li>Abra o modelo no Navisworks e clique em <b>WELL_CABLE_ROUTING</b>.</li><li>Clique em <b>⟳ Ler Modelo</b>. O painel lê os trechos e conexões de infraestrutura. Se você mudar o modelo, o aviso <i>Modelo atualizado</i> pede para ler de novo.</li><li>Na aba <b>Cabos</b>, clique em <b>📂 Importar planilha</b> e escolha o arquivo.</li><li>Escolha um cabo na lista. Defina os <b>gates</b> (o trecho da infraestrutura onde o cabo entra e onde sai): selecione o trecho no modelo e use <b>→ Origem</b> e <b>→ Destino</b>.</li><li>Clique em <b>▶ CALCULAR ROTA</b>. A rota aparece destacada no modelo com o comprimento.</li><li>Revise e clique em <b>💾 Salvar na planilha</b> para gravar rota, comprimento e status.</li></ol>
+          <h3>Controlando o caminho</h3>
+          <table class="manual-table"><thead><tr><th>Botão</th><th>O que faz</th></tr></thead><tbody><tr><td>＋ Passar por (seleção)</td><td>Obriga a rota a passar pelos trechos selecionados no modelo.</td></tr><tr><td>⛔ Não passar por (seleção)</td><td>Proíbe a rota de usar os trechos selecionados.</td></tr><tr><td>🔗 Conectar 2 selecionados / Conectar o vão</td><td>Cria uma ligação manual entre dois trechos que no modelo não se encostam.</td></tr><tr><td>Respeitar nível de tensão</td><td>A rota só usa leitos e conexões do mesmo nível de tensão do gate (eletroduto nunca é bloqueado).</td></tr><tr><td>Comp. (m) ✎</td><td>Clique no valor (ou F2) para digitar o comprimento real de um trecho, só para aquele cabo.</td></tr><tr><td>📋 Copiar p/ este cabo / vários</td><td>Reaproveita a rota de um cabo em outros cabos com o mesmo caminho.</td></tr></tbody></table>
+          <h3>Abas do painel</h3>
+          <table class="manual-table"><thead><tr><th>Aba</th><th>Para que serve</th></tr></thead><tbody><tr><td>Cabos</td><td>Importar a planilha, escolher o cabo, ver a rota salva e salvar na planilha.</td></tr><tr><td>Lote</td><td><b>▶ RODAR LOTE</b> calcula todos os cabos de uma vez. Opção para pular cabos que já têm rota. Nada é gravado até você revisar e usar Salvar na planilha.</td></tr><tr><td>Rota</td><td>Detalhe do cabo atual: gates, vias obrigatórias, trechos proibidos e comprimentos.</td></tr><tr><td>Infraestrutura</td><td>Lista os trechos lidos e quantas ligações cada um tem; mostra peças soltas.</td></tr><tr><td>Diagnóstico</td><td>Inspecionar a seleção e conferir como o Roda Cabos enxerga cada peça.</td></tr><tr><td>Ocupação</td><td><b>▶ Calcular ocupação</b> e <b>Pintar no modelo</b> para ver a taxa de ocupação dos leitos.</td></tr></tbody></table>
+          <p>Também é possível salvar as rotas aprovadas como <b>Selection Sets</b> do Navisworks (<b>🗂 Salvar Sets dos OK</b>).</p>
+        </section>
+        <section id="config">
+          <h2><span class="num">06</span>Configuração avançada</h2>
+          <p>Os nomes de parâmetros e tolerâncias ficam em <code>%APPDATA%\RodaCabosNavisworks\config.json</code>, que você abre pelo botão <b>Abrir config</b> e aplica com <b>Recarregar config</b>. O padrão já reconhece modelos do Revit em português e inglês.</p>
+          <table class="manual-table"><thead><tr><th>Ajuste</th><th>Padrão</th></tr></thead><tbody><tr><td>Tolerância de ligação entre trechos</td><td>0,05 m</td></tr><tr><td>Vão máximo considerado "ponte"</td><td>0,20 m</td></tr><tr><td>Folga somada ao comprimento</td><td>10%</td></tr><tr><td>Parâmetro de TAG</td><td><code>TAG</code> / <code>A1_TAG</code> / Marca</td></tr><tr><td>Parâmetro de nível de tensão</td><td><code>Nivel de Tensao</code> e variações</td></tr></tbody></table>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">07</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar o Roda Cabos, aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: o cabeçalho do painel mostra <code>WellTec3D · v1.1.8</code> e os dias restantes do teste.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">08</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>A rota não fecha (sem caminho)</summary><p>Veja na aba Infraestrutura se há peças soltas. Use 🔗 Conectar para ligar trechos que não se encostam no modelo, ou confira se o nível de tensão dos leitos bate com o do gate.</p></details><details><summary>O painel diz "Modelo não lido"</summary><p>Clique em ⟳ Ler Modelo. Repita sempre que anexar ou atualizar arquivos no Navisworks.</p></details><details><summary>Calculei e a planilha não mudou</summary><p>O cálculo fica como "Calculado (não salvo)" até você clicar em 💾 Salvar na planilha. Feche a planilha no Excel antes de salvar.</p></details><details><summary>O botão não aparece</summary><p>Feche o Navisworks por completo e abra de novo. Confirme que é o Manage ou Simulate 2025/2026.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">09</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20Roda%20Cabos." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Navisworks e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · Roda Cabos v1.1.8 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>
