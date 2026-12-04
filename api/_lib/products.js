@@ -37,7 +37,7 @@ const PRODUCTS = [
     platform: "NAVISWORKS · AUTOCAD · DXF",
     summary: "Gere vistas 2D limpas (planta, elevações, isométricas) e plantas em DXF a partir do modelo, envie a seleção para o AutoCAD e exporte coordenadas.",
     icon: "assets/plugin-icons/exportar-dwg.png",
-    video: null,
+    video: "assets/videos/draw-2d.mp4",
     installer: "draw-2d/WellTec3D_Draw2D_Setup_v1.2.10.exe",
     version: "1.2.10",
     stage: "pronto"
