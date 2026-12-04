@@ -383,3 +383,4 @@ footer { padding: 35px 0; color: white; background: #030507; border-top: 1px sol
 }
 .desktop-nav a.nav-highlight { color: var(--orange); }
 .desktop-nav a.nav-highlight:hover { color: #ffb25f; }
+.desktop-nav a { white-space: nowrap; }
