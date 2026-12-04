@@ -40,7 +40,7 @@ const PRODUCTS = [
     video: null,
     installer: "draw-2d/WellTec3D_Draw2D_Setup_v1.2.10.exe",
     version: "1.2.10",
-    stage: "breve"
+    stage: "pronto"
   },
   {
     id: "revit-navisworks",
