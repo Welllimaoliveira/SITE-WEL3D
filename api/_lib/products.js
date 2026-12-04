@@ -52,7 +52,7 @@ const PRODUCTS = [
     video: "assets/videos/enviando-geometria-revit.mp4",
     installer: "revit-navisworks/WellTec3D_ModelFlow_Setup_v1.2.8.exe",
     version: "1.2.8",
-    stage: "breve"
+    stage: "pronto"
   },
   {
     id: "arvore-itens-revit",
