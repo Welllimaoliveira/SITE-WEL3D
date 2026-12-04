@@ -45,13 +45,13 @@ const PRODUCTS = [
   {
     id: "revit-navisworks",
     line: "navisworks",
-    name: "Navisworks → Revit",
+    name: "ModelFlow · Navisworks → Revit",
     platform: "NAVISWORKS · REVIT · C#",
-    summary: "Envie geometria, linhas de rota, estruturas, instrumentos e pontos do Navisworks direto para o documento Revit aberto.",
+    summary: "Envie geometria, linhas de rota, estruturas, instrumentos e pontos do Navisworks direto para o documento Revit aberto, e a seleção do Revit de volta para o Navisworks.",
     icon: "assets/plugin-icons/revit-navisworks.png",
     video: "assets/videos/enviando-geometria-revit.mp4",
-    installer: null,
-    version: "1.0.0",
+    installer: "revit-navisworks/WellTec3D_ModelFlow_Setup_v1.2.8.exe",
+    version: "1.2.8",
     stage: "breve"
   },
   {
