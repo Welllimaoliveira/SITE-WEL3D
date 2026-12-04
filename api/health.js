@@ -2,6 +2,7 @@
 // o tipo da chave do Supabase e se o banco, o bucket e a assinatura respondem.
 const crypto = require("crypto");
 const { send, handle } = require("./_lib/http");
+const { PRODUCTS } = require("./_lib/products");
 
 function keyKind(key) {
   if (!key) return "ausente";
@@ -54,17 +55,26 @@ module.exports = handle(async (req, res) => {
     } catch (error) {
       out.banco = `sem conexao: ${error.cause?.code || error.message}`;
     }
-    try {
-      const bucket = process.env.SUPABASE_BUCKET || "instaladores";
-      const r = await fetch(`${url}/storage/v1/object/list/${bucket}`, {
-        method: "POST",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({ prefix: "arvore-projeto", limit: 20 })
-      });
-      const text = await r.text();
-      out.instaladores = r.ok ? JSON.parse(text).map((f) => f.name) : `erro ${r.status}: ${text.slice(0, 200)}`;
-    } catch (error) {
-      out.instaladores = `sem conexao: ${error.cause?.code || error.message}`;
+    // Para cada ferramenta com instalador no catalogo: o arquivo existe no bucket?
+    const bucket = process.env.SUPABASE_BUCKET || "instaladores";
+    out.instaladores = {};
+    for (const product of PRODUCTS.filter((p) => p.installer)) {
+      const slash = product.installer.lastIndexOf("/");
+      const pasta = slash >= 0 ? product.installer.slice(0, slash) : "";
+      const arquivo = product.installer.slice(slash + 1);
+      try {
+        const r = await fetch(`${url}/storage/v1/object/list/${bucket}`, {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ prefix: pasta, limit: 100 })
+        });
+        const text = await r.text();
+        if (!r.ok) { out.instaladores[product.id] = `erro ${r.status}: ${text.slice(0, 200)}`; continue; }
+        const nomes = JSON.parse(text).map((f) => f.name);
+        out.instaladores[product.id] = nomes.includes(arquivo) ? "ok" : `FALTA ${product.installer} (na pasta: ${nomes.join(", ") || "nada"})`;
+      } catch (error) {
+        out.instaladores[product.id] = `sem conexao: ${error.cause?.code || error.message}`;
+      }
     }
   }
 
