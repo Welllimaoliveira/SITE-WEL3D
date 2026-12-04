@@ -1,6 +1,7 @@
 // Catalogo das ferramentas pagas com teste gratuito.
 // installer: caminho do arquivo no bucket privado do Supabase Storage (SUPABASE_BUCKET).
 // Deixe null enquanto o instalador nao estiver pronto: o painel mostra "em preparacao".
+// stage: "pronto" (teste liberado) | "beta" | "breve" (aparece na vitrine, sem teste ainda).
 
 const TRIAL_DAYS = 14;
 
@@ -18,16 +19,52 @@ const PRODUCTS = [
     stage: "pronto"
   },
   {
+    id: "roda-cabos",
+    line: "navisworks",
+    name: "Roda Cabos",
+    platform: "NAVISWORKS · ROTEAMENTO",
+    summary: "Calcule a rota dos cabos no modelo a partir da planilha: origem, destino, gates, vias obrigatórias e trechos proibidos, com lista de materiais para Excel.",
+    icon: "assets/plugin-icons/roda-cabos.png",
+    video: null,
+    installer: null,
+    version: "1.1.8",
+    stage: "breve"
+  },
+  {
+    id: "draw-2d",
+    line: "navisworks",
+    name: "Draw 2D",
+    platform: "NAVISWORKS · AUTOCAD · DXF",
+    summary: "Gere vistas 2D limpas (planta, elevações, isométricas) e plantas em DXF a partir do modelo, envie a seleção para o AutoCAD e exporte coordenadas.",
+    icon: "assets/plugin-icons/exportar-dwg.png",
+    video: null,
+    installer: null,
+    version: "1.2.10",
+    stage: "breve"
+  },
+  {
     id: "revit-navisworks",
     line: "navisworks",
-    name: "Revit → Navisworks",
-    platform: "REVIT · NAVISWORKS · C#",
-    summary: "Envie a geometria do Revit para o Navisworks com menos etapas manuais na coordenação.",
+    name: "Navisworks → Revit",
+    platform: "NAVISWORKS · REVIT · C#",
+    summary: "Envie geometria, linhas de rota, estruturas, instrumentos e pontos do Navisworks direto para o documento Revit aberto.",
     icon: "assets/plugin-icons/revit-navisworks.png",
     video: "assets/videos/enviando-geometria-revit.mp4",
     installer: null,
     version: "1.0.0",
-    stage: "pronto"
+    stage: "breve"
+  },
+  {
+    id: "arvore-itens-revit",
+    line: "navisworks",
+    name: "Árvore Itens Revit",
+    platform: "NAVISWORKS · C#",
+    summary: "Busque, agrupe e selecione no Navisworks os itens exportados do Revit, por categoria, família e parâmetro.",
+    icon: "assets/plugin-icons/buscador-elementos.png",
+    video: null,
+    installer: null,
+    version: "0.2.0",
+    stage: "breve"
   },
   {
     id: "extrator-e3d",

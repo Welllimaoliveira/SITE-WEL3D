@@ -11,6 +11,7 @@ module.exports = handle(async (req, res) => {
   const body = await readJson(req);
   const product = findProduct(cleanText(body.product, 40));
   if (!product) return fail(res, 400, "Ferramenta não encontrada.");
+  if (product.stage === "breve") return fail(res, 400, "Esta ferramenta ainda não está liberada para teste. Fale com a gente pelo WhatsApp.");
 
   const db = store();
   const { license, created } = await createTrial(db, customerId, product.id, { activate: true });

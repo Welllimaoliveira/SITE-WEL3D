@@ -43,12 +43,16 @@
     },
       el("div", { class: "product-top" },
         el("div", { class: "product-icon" }, el("img", { src: product.icon, alt: "", loading: "lazy" })),
-        product.stage === "beta" ? el("span", { class: "stage-badge" }, "BETA") : el("span", { class: "stage-badge ready" }, "14 DIAS GRÁTIS")
+        product.stage === "beta" ? el("span", { class: "stage-badge" }, "BETA")
+          : product.stage === "breve" ? el("span", { class: "stage-badge soon" }, "EM BREVE")
+          : el("span", { class: "stage-badge ready" }, "14 DIAS GRÁTIS")
       ),
       el("small", {}, product.platform),
       el("h3", {}, product.name),
       el("p", {}, product.summary),
-      selectable
+      selectable && product.stage === "breve"
+        ? el("a", { class: "pick-button soon", href: whatsappLink(`Olá Wellinson, quero ser avisado quando a ferramenta ${product.name} da WellTec3D estiver disponível.`), target: "_blank", rel: "noopener" }, "Avise-me quando lançar ↗")
+        : selectable
         ? el("button", { class: "pick-button", type: "button", "aria-pressed": selected ? "true" : "false", onclick: () => onPick(product) },
             selected ? "Selecionada ✓" : "Testar esta ferramenta")
         : action
@@ -90,7 +94,7 @@
     try {
       const data = await api("/api/products");
       products = data.products;
-      if (!products.some((p) => p.id === selected)) selected = null;
+      if (!products.some((p) => p.id === selected && p.stage !== "breve")) selected = null;
       render();
       if (selected) document.querySelector(`[data-product="${selected}"]`)?.scrollIntoView({ block: "center" });
     } catch {

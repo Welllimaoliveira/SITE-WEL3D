@@ -44,6 +44,8 @@
 .product-icon img { width: 42px; height: 42px; object-fit: contain; }
 .stage-badge { padding: 6px 8px; color: #1b1203; background: #ffd27a; font: 800 7px var(--mono); letter-spacing: .1em; }
 .stage-badge.ready { color: var(--orange); background: rgba(255,147,40,.1); border: 1px solid rgba(255,147,40,.4); }
+.stage-badge.soon { color: #c9d4e3; background: rgba(201,212,227,.06); border: 1px solid rgba(201,212,227,.3); }
+a.pick-button.soon { display: flex; align-items: center; justify-content: center; text-decoration: none; opacity: .85; }
 .navis .stage-badge.ready { color: var(--navis); background: rgba(61,255,208,.08); border-color: rgba(61,255,208,.35); }
 .product-card small { color: var(--cyan); font: 8px var(--mono); letter-spacing: .1em; }
 .product-card.navis small { color: var(--navis); }

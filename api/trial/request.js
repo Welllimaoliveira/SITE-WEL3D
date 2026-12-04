@@ -20,6 +20,7 @@ module.exports = handle(async (req, res) => {
   const product = findProduct(cleanText(body.product, 40));
 
   if (!product) return fail(res, 400, "Escolha uma ferramenta para testar.");
+  if (product.stage === "breve") return fail(res, 400, "Esta ferramenta ainda não está liberada para teste. Fale com a gente pelo WhatsApp.");
   if (!name || name.length < 3) return fail(res, 400, "Informe seu nome completo.");
   if (!email) return fail(res, 400, "Informe um e-mail válido.");
   if (!company) return fail(res, 400, "Informe a empresa (ou \"autônomo\").");
