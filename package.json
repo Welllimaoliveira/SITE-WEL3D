@@ -5,6 +5,10 @@
   "description": "Site publico da WellTec3D Solucoes em Detalhamento.",
   "scripts": {
     "build": "node scripts/build-site.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node scripts/dev-server.js"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

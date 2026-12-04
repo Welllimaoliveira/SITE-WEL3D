@@ -9,3 +9,7 @@ Desktop.ini
 
 # Logs
 *.log
+
+# Dados locais de teste do cadastro
+.data
+.env*

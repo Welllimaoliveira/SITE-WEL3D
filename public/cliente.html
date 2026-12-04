@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Área do Cliente | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hub.css">
+  <script src="hub.js" defer></script>
+</head>
+<body class="hub-page" data-page="client">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <a href="index.html#aplicativos">Aplicativos</a>
+      <a href="teste-gratis.html">Teste grátis</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+    <button class="button button-small button-outline" id="logout" type="button" hidden>Sair</button>
+  </header>
+
+  <main>
+    <section class="hub-hero client-hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="eyebrow"><span></span> Área do cliente</div>
+        <h1 id="client-title">Suas ferramentas <em>WellTec3D.</em></h1>
+        <p id="client-subtitle">Acompanhe seus testes, copie suas chaves e baixe os instaladores.</p>
+      </div>
+    </section>
+
+    <section class="hub-section client-section">
+      <div class="container">
+        <div class="client-state" id="state-loading"><div class="loader" aria-hidden="true"></div><p>Carregando sua área…</p></div>
+
+        <div class="client-state" id="state-login" hidden>
+          <form class="hub-form login-form" id="login-form" novalidate>
+            <div class="form-head"><small>ENTRAR SEM SENHA</small><h2>Receba um link de acesso</h2></div>
+            <p class="login-hint" id="login-hint">Informe o e-mail usado no cadastro. Enviaremos um link que vale por 30 minutos.</p>
+            <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+            <button class="button button-primary" type="submit">Enviar link <span>↗</span></button>
+            <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+            <a class="button button-primary dev-link" id="login-dev-link" hidden>Abrir link (modo de teste local) <span>↗</span></a>
+            <p class="login-alt">Ainda não tem cadastro? <a href="teste-gratis.html">Comece um teste grátis</a></p>
+          </form>
+        </div>
+
+        <div class="client-state" id="state-panel" hidden>
+          <div class="panel-head">
+            <div>
+              <small>LICENÇAS E TESTES</small>
+              <h2>Minhas ferramentas</h2>
+            </div>
+            <p id="panel-company"></p>
+          </div>
+          <div class="license-list" id="license-list"></div>
+
+          <div class="install-guide">
+            <div><span>01</span><p><strong>Baixe o instalador</strong> pelo botão da ferramenta. O link é pessoal e vale por 5 minutos.</p></div>
+            <div><span>02</span><p><strong>Instale com o Revit/Navisworks fechado</strong> e abra o programa em seguida.</p></div>
+            <div><span>03</span><p><strong>Cole sua chave</strong> quando a ferramenta pedir, na primeira abertura.</p></div>
+          </div>
+
+          <div class="more-tools">
+            <div class="panel-head">
+              <div><small>TESTE TAMBÉM</small><h2>Outras ferramentas</h2></div>
+              <p>Cada ferramenta tem seu próprio teste de 14 dias, que começa ao clicar.</p>
+            </div>
+            <div class="product-grid compact" id="more-tools"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-layout">
+      <a class="brand" href="index.html"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span></a>
+      <p>Suporte: WhatsApp (41) 98433-0694 · welltec3d@outlook.com<br>CNPJ: 68.555.559/0001-11</p>
+      <div><a href="index.html">Voltar ao início ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

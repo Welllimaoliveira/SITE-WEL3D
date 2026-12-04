@@ -10,7 +10,11 @@ const publicFiles = [
   "styles.css",
   "script.js",
   "ecossistema.html",
-  "ecossistema.css"
+  "ecossistema.css",
+  "teste-gratis.html",
+  "cliente.html",
+  "hub.css",
+  "hub.js"
 ];
 
 const assetDirectories = [

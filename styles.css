@@ -381,3 +381,5 @@ footer { padding: 35px 0; color: white; background: #030507; border-top: 1px sol
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
 }
+.desktop-nav a.nav-highlight { color: var(--orange); }
+.desktop-nav a.nav-highlight:hover { color: #ffb25f; }
