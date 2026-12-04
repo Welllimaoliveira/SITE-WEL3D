@@ -55,6 +55,11 @@ module.exports = handle(async (req, res) => {
     } catch (error) {
       out.banco = `sem conexao: ${error.cause?.code || error.message}`;
     }
+    // Pastas e arquivos na raiz do bucket (para achar upload no lugar errado).
+    try {
+      const r = await fetch(`${url}/storage/v1/object/list/${process.env.SUPABASE_BUCKET || "instaladores"}`, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ prefix: "", limit: 100 }) });
+      out.raiz_bucket = r.ok ? (await r.json()).map((f) => f.name) : `erro ${r.status}`;
+    } catch (error) { out.raiz_bucket = error.message; }
     // Para cada ferramenta com instalador no catalogo: o arquivo existe no bucket?
     const bucket = process.env.SUPABASE_BUCKET || "instaladores";
     out.instaladores = {};

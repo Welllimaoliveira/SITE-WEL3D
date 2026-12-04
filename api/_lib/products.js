@@ -28,7 +28,7 @@ const PRODUCTS = [
     video: null,
     installer: "roda-cabos/WellTec3D_RodaCabos_Setup_v1.1.8.exe",
     version: "1.1.8",
-    stage: "pronto"
+    stage: "breve"
   },
   {
     id: "draw-2d",
