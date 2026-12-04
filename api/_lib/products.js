@@ -26,7 +26,7 @@ const PRODUCTS = [
     summary: "Calcule a rota dos cabos no modelo a partir da planilha: origem, destino, gates, vias obrigatórias e trechos proibidos, com lista de materiais para Excel.",
     icon: "assets/plugin-icons/roda-cabos.png",
     video: null,
-    installer: "roda-cabos/WellTec3D_RodaCabos_Setup_v1.1.8.exe",
+    installer: "Roda_cabos/WellTec3D_RodaCabos_Setup_v1.1.8.exe",
     version: "1.1.8",
     stage: "breve"
   },
