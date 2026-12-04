@@ -8,7 +8,7 @@ API em `api/` (funções da Vercel). Banco: Supabase. E-mail: Brevo (ou Resend).
 2. SQL Editor > New query > cole `supabase/schema.sql` > Run.
 3. Storage > New bucket > nome `instaladores` > **Private** (não marque público).
 4. Envie os instaladores respeitando o caminho de `api/_lib/products.js`.
-   Ex.: `arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.0.0.exe`.
+   Ex.: `arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe`.
 5. Project Settings > API: copie a **Project URL** e a chave **service_role** (secreta).
 
 ## 2. Brevo (e-mail do link de acesso)
@@ -26,7 +26,7 @@ API em `api/` (funções da Vercel). Banco: Supabase. E-mail: Brevo (ou Resend).
 | `MAIL_FROM` | `welltec3d@outlook.com` |
 | `SESSION_SECRET` | texto aleatório com 40+ caracteres |
 | `SITE_URL` | `https://weltec3d-site.vercel.app` |
-| `LICENSE_PRIVATE_KEY` | saída de `node scripts/gerar-chaves-licenca.js` |
+| `LICENSE_PRIVATE_KEY` | chave privada ECDSA (arquivo `_segredos` gerado na fase 2) |
 
 Guarde a chave pública que o mesmo script mostra: ela vai dentro dos plugins na fase 2.
 Sem essas variáveis, o cadastro em produção responde "temporariamente indisponível".
@@ -52,7 +52,11 @@ e o link de acesso aparece num botão amarelo (modo de teste local).
 Edite `api/_lib/products.js`. `installer: null` mostra "Instalador em preparação" no painel.
 Hoje só a Árvore do Projeto tem caminho de instalador definido.
 
-## Importante: o bloqueio após 14 dias depende da fase 2
-O site já controla cadastro, prazo, chave e download, e a API `/api/license/validate`
-já vincula a máquina e assina a licença. Mas os plugins ainda precisam chamar essa API
-(biblioteca `WellTec3D.Licensing`) para travar no dia 15. Até lá, quem baixar continua usando.
+## Bloqueio após 14 dias (fase 2)
+Os plugins comerciais trazem a biblioteca `C:\Projects\WellTec3D.Licensing` compilada dentro da DLL.
+Eles chamam `/api/license/validate`, guardam a licença assinada (ECDSA P-256) e travam no dia 15.
+A chave pública está em `ConfiguracaoLicenca.cs`; a privada, em `C:\Projects\WellTec3D.Licensing\_segredos\chaves_licenca.txt`
+(cole na Vercel como LICENSE_PRIVATE_KEY e guarde em local seguro). Trocar o par exige recompilar os plugins.
+
+Para testar o plugin contra o servidor local, defina no Windows a variável
+`WELLTEC3D_LICENSE_API=http://127.0.0.1:4174` e rode o servidor com a mesma LICENSE_PRIVATE_KEY.

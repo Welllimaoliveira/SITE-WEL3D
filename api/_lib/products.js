@@ -13,8 +13,8 @@ const PRODUCTS = [
     summary: "Organize e navegue por vistas, folhas e estrutura do projeto em uma árvore dedicada.",
     icon: "assets/plugin-icons/arvore-projeto.png",
     video: "assets/videos/arvore-projeto.mp4",
-    installer: "arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.0.0.exe",
-    version: "1.0.0",
+    installer: "arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe",
+    version: "1.1.0",
     stage: "pronto"
   },
   {

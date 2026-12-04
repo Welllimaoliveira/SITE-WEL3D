@@ -1,5 +1,5 @@
 // Chamado pelos plugins (fase 2). Confere a chave, vincula a maquina e devolve
-// uma licenca assinada (Ed25519) que o plugin aceita offline por ate OFFLINE_DAYS.
+// uma licenca assinada (ECDSA P-256 / SHA-256, formato IEEE P1363) que o plugin aceita offline por ate OFFLINE_DAYS.
 const crypto = require("crypto");
 const { findProduct } = require("../_lib/products");
 const { send, fail, readJson, onlyMethods, cleanText, handle } = require("../_lib/http");
@@ -13,7 +13,7 @@ function signPayload(payload) {
   const json = JSON.stringify(payload);
   const pem = (process.env.LICENSE_PRIVATE_KEY || "").replace(/\\n/g, "\n");
   if (!pem) return { payload: Buffer.from(json).toString("base64"), signature: null };
-  const signature = crypto.sign(null, Buffer.from(json), crypto.createPrivateKey(pem)).toString("base64");
+  const signature = crypto.sign("sha256", Buffer.from(json), { key: crypto.createPrivateKey(pem), dsaEncoding: "ieee-p1363" }).toString("base64");
   return { payload: Buffer.from(json).toString("base64"), signature };
 }
 
