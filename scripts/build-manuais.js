@@ -281,7 +281,7 @@ const TOOLS = [
       ["\"O AutoCAD não aceitou o envio agora\"", "Deixe o AutoCAD aberto com um desenho ativo, sem comando em andamento (Esc duas vezes), e envie de novo. Se preferir, salve em DXF e abra no AutoCAD."],
       ["\"Nada para desenhar nesta vista\"", "Confira a DrawList da vista, os itens ocultos no Navisworks e a faixa/corte configurados."],
       ["O desenho ficou pesado", "Use a limpeza \"Bem limpo\" ou \"Mais leve\" e marque Suavizar (arcos)."],
-      ["Símbolos de instrumentos não aparecem como blocos", "Os símbolos usam uma biblioteca de blocos. Se precisar da sua biblioteca, fale com o suporte."]
+      ["Instrumentos saem como círculo + TAG em vez de blocos", "Os blocos vêm do template <code>TEMPLANTEBLOCOPLANTAS1.dwg</code>, que o instalador coloca em <code>%APPDATA%\\WellTec3D\\Draw2D</code>. Se o arquivo sumiu, reinstale o Draw 2D. Para usar blocos próprios, edite esse arquivo mantendo os nomes dos blocos."]
     ]
   },
   {
