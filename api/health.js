@@ -75,8 +75,11 @@ module.exports = handle(async (req, res) => {
         });
         const text = await r.text();
         if (!r.ok) { out.instaladores[product.id] = `erro ${r.status}: ${text.slice(0, 200)}`; continue; }
-        const nomes = JSON.parse(text).map((f) => f.name);
-        out.instaladores[product.id] = nomes.includes(arquivo) ? "ok" : `FALTA ${product.installer} (na pasta: ${nomes.join(", ") || "nada"})`;
+        const itens = JSON.parse(text);
+        const nomes = itens.map((f) => f.name);
+        const achado = itens.find((f) => f.name === arquivo);
+        const info = (f) => `${f.name}${f.metadata?.size ? ` · ${f.metadata.size} bytes` : ""}${f.updated_at ? ` · ${f.updated_at.slice(0, 16).replace("T", " ")} UTC` : ""}`;
+        out.instaladores[product.id] = achado ? `ok (${info(achado)})` : `FALTA ${product.installer} (na pasta: ${itens.map(info).join(", ") || "nada"})`;
       } catch (error) {
         out.instaladores[product.id] = `sem conexao: ${error.cause?.code || error.message}`;
       }
