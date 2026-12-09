@@ -448,6 +448,68 @@ const TOOLS = [
       ["O Revit ficou lento", "Envie seleções menores ou use a opção Combinar."],
       ["Os botões não aparecem", "Feche e abra o Navisworks. Confirme que a instalação terminou e que é a versão 2025 ou 2026."]
     ]
+  },
+  {
+    id: "arvore-itens-revit",
+    name: "Árvore Itens Revit",
+    tag: "NAVISWORKS · C#",
+    icon: "buscador-elementos.png",
+    video: null,
+    version: "0.2.0",
+    programas: "Navisworks",
+    resumo: "Encontre no Navisworks qualquer item que veio do Revit: a lista agrupa por família e disciplina, mostra cada elemento pelo TAG e seleciona ou dá zoom direto no modelo.",
+    meta: ["Navisworks Manage/Simulate 2025 e 2026", "Modelos exportados do Revit", "Versão 0.2.0"],
+    ondeAtiva: "a Árvore Itens Revit",
+    ondeDias: "a janela da ferramenta abre e o teste já está contando.",
+    sections: [
+      {
+        id: "requisitos", title: "Requisitos",
+        html: `<ul>
+          <li>Autodesk <b>Navisworks Manage ou Simulate 2025 ou 2026</b>.</li>
+          <li>Modelo vindo do Revit (NWC/NWD/NWF). Quanto mais parâmetros o Revit exportar (TAG, família, disciplina, Element ID), melhor a lista.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>`
+      },
+      {
+        id: "instalacao", title: "Instalação",
+        html: step([
+          "Feche o Navisworks.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ArvoreItensRevit_Setup_v0.2.0.exe</code>.",
+          "Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).",
+          "Abra o Navisworks e o modelo. No menu <b>Add-Ins</b>, clique em <b>Árvore Itens Revit</b>."
+        ])
+      },
+      {
+        id: "uso", title: "Como usar",
+        html: `
+          <p>Ao abrir, a ferramenta lê o modelo e monta a lista <b>Itens do Revit no Navisworks</b>. Cada grupo é <b>Família - Disciplina</b>, com o número de instâncias; abrindo o grupo, cada item aparece como <code>TAG (ITEM) | Tipo | ID</code>.</p>
+          ${table(["Controle", "O que faz"], [
+            ["Origem da lista", "<b>Automático</b> (usa as propriedades do Revit; se não houver, usa a árvore de seleção), <b>Atributos</b> (só propriedades do Revit) ou <b>Árvore de seleção</b> (nomes dos nós)."],
+            ["Buscar / Buscar em", "Filtra a lista pelo texto digitado. Escolha em qual campo buscar: todos, TAG, família, tipo, categoria, disciplina, item, Element ID, nome ou caminho do nó, ou qualquer propriedade do modelo."],
+            ["Disciplina", "Mostra só os itens de uma disciplina, ou todas."],
+            ["Só categorias de equipamento/instrumento", "Deixa na lista só equipamentos, instrumentos e dispositivos. Desmarque se a lista vier vazia."],
+            ["Selecionar", "Seleciona no Navisworks o item marcado na lista."],
+            ["Selecionar grupo", "Seleciona no Navisworks todos os itens do grupo marcado."],
+            ["Zoom seguro", "Seleciona o item e aproxima a vista nele."],
+            ["Atualizar", "Lê o modelo de novo (use depois de anexar ou atualizar arquivos)."],
+            ["Diagnóstico", "Mostra quais categorias e propriedades foram encontradas e por que itens ficaram de fora. Útil quando a lista vem vazia."]
+          ])}
+          <h3>Parâmetros que a ferramenta reconhece</h3>
+          ${table(["Informação", "Nomes procurados"], [
+            ["TAG", "<code>TAG</code>, <code>A1_TAG</code>, Marca/Mark"],
+            ["Disciplina", "<code>DISCIPLINA</code> (sem valor, vai para \"SEM DISCIPLINA\")"],
+            ["Família / Tipo", "Nome da família e nome do tipo exportados pelo Revit"],
+            ["Element ID", "ID do elemento no Revit"]
+          ])}
+          ${note("Dica", "As preferências (origem da lista, campo de busca e filtro de categorias) ficam salvas e voltam na próxima vez.")}`
+      }
+    ],
+    faq: [
+      ["A lista veio vazia", "Troque a Origem da lista para Árvore de seleção, desmarque \"Só categorias de equipamento\" ou clique em Diagnóstico para ver o que o modelo trouxe."],
+      ["Itens aparecem como \"(sem TAG)\"", "O parâmetro de TAG não veio na exportação do Revit. Confira se o NWC foi exportado com as propriedades do elemento."],
+      ["Anexei um arquivo e ele não aparece", "Clique em Atualizar."],
+      ["O comando não aparece em Add-Ins", "Feche o Navisworks por completo e abra de novo. Confirme que é o Manage ou Simulate 2025/2026."]
+    ]
   }
 ];
 

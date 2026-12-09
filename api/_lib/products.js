@@ -79,8 +79,9 @@ const PRODUCTS = [
     summary: "Busque, agrupe e selecione no Navisworks os itens exportados do Revit, por categoria, família e parâmetro.",
     icon: "assets/plugin-icons/buscador-elementos.png",
     video: null,
-    installer: null,
+    installer: "arvore-itens-revit/WellTec3D_ArvoreItensRevit_Setup_v0.2.0.exe",
     version: "0.2.0",
+    manual: "manuais/arvore-itens-revit.html",
     stage: "breve"
   },
   {

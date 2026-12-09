@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta Árvore Itens Revit da WellTec3D: instalação, ativação e uso.">
+  <title>Manual Árvore Itens Revit | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/buscador-elementos.png" alt=""></div>
+        <div>
+          <small>MANUAL · NAVISWORKS · C#</small>
+          <h1>Árvore Itens Revit</h1>
+          <p>Encontre no Navisworks qualquer item que veio do Revit: a lista agrupa por família e disciplina, mostra cada elemento pelo TAG e seleciona ou dá zoom direto no modelo.</p>
+          <div class="manual-meta"><span>Navisworks Manage/Simulate 2025 e 2026</span><span>Modelos exportados do Revit</span><span>Versão 0.2.0</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=arvore-itens-revit">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#uso">Como usar</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="requisitos">
+          <h2><span class="num">01</span>Requisitos</h2>
+          <ul>
+          <li>Autodesk <b>Navisworks Manage ou Simulate 2025 ou 2026</b>.</li>
+          <li>Modelo vindo do Revit (NWC/NWD/NWF). Quanto mais parâmetros o Revit exportar (TAG, família, disciplina, Element ID), melhor a lista.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">02</span>Instalação</h2>
+          <ol class="manual-steps"><li>Feche o Navisworks.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_ArvoreItensRevit_Setup_v0.2.0.exe</code>.</li><li>Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).</li><li>Abra o Navisworks e o modelo. No menu <b>Add-Ins</b>, clique em <b>Árvore Itens Revit</b>.</li></ol>
+        </section>
+        <section id="uso">
+          <h2><span class="num">03</span>Como usar</h2>
+          <p>Ao abrir, a ferramenta lê o modelo e monta a lista <b>Itens do Revit no Navisworks</b>. Cada grupo é <b>Família - Disciplina</b>, com o número de instâncias; abrindo o grupo, cada item aparece como <code>TAG (ITEM) | Tipo | ID</code>.</p>
+          <table class="manual-table"><thead><tr><th>Controle</th><th>O que faz</th></tr></thead><tbody><tr><td>Origem da lista</td><td><b>Automático</b> (usa as propriedades do Revit; se não houver, usa a árvore de seleção), <b>Atributos</b> (só propriedades do Revit) ou <b>Árvore de seleção</b> (nomes dos nós).</td></tr><tr><td>Buscar / Buscar em</td><td>Filtra a lista pelo texto digitado. Escolha em qual campo buscar: todos, TAG, família, tipo, categoria, disciplina, item, Element ID, nome ou caminho do nó, ou qualquer propriedade do modelo.</td></tr><tr><td>Disciplina</td><td>Mostra só os itens de uma disciplina, ou todas.</td></tr><tr><td>Só categorias de equipamento/instrumento</td><td>Deixa na lista só equipamentos, instrumentos e dispositivos. Desmarque se a lista vier vazia.</td></tr><tr><td>Selecionar</td><td>Seleciona no Navisworks o item marcado na lista.</td></tr><tr><td>Selecionar grupo</td><td>Seleciona no Navisworks todos os itens do grupo marcado.</td></tr><tr><td>Zoom seguro</td><td>Seleciona o item e aproxima a vista nele.</td></tr><tr><td>Atualizar</td><td>Lê o modelo de novo (use depois de anexar ou atualizar arquivos).</td></tr><tr><td>Diagnóstico</td><td>Mostra quais categorias e propriedades foram encontradas e por que itens ficaram de fora. Útil quando a lista vem vazia.</td></tr></tbody></table>
+          <h3>Parâmetros que a ferramenta reconhece</h3>
+          <table class="manual-table"><thead><tr><th>Informação</th><th>Nomes procurados</th></tr></thead><tbody><tr><td>TAG</td><td><code>TAG</code>, <code>A1_TAG</code>, Marca/Mark</td></tr><tr><td>Disciplina</td><td><code>DISCIPLINA</code> (sem valor, vai para "SEM DISCIPLINA")</td></tr><tr><td>Família / Tipo</td><td>Nome da família e nome do tipo exportados pelo Revit</td></tr><tr><td>Element ID</td><td>ID do elemento no Revit</td></tr></tbody></table>
+          <div class="manual-note"><b>Dica</b>As preferências (origem da lista, campo de busca e filtro de categorias) ficam salvas e voltam na próxima vez.</div>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">04</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar a Árvore Itens Revit, aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: a janela da ferramenta abre e o teste já está contando.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">05</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>A lista veio vazia</summary><p>Troque a Origem da lista para Árvore de seleção, desmarque "Só categorias de equipamento" ou clique em Diagnóstico para ver o que o modelo trouxe.</p></details><details><summary>Itens aparecem como "(sem TAG)"</summary><p>O parâmetro de TAG não veio na exportação do Revit. Confira se o NWC foi exportado com as propriedades do elemento.</p></details><details><summary>Anexei um arquivo e ele não aparece</summary><p>Clique em Atualizar.</p></details><details><summary>O comando não aparece em Add-Ins</summary><p>Feche o Navisworks por completo e abra de novo. Confirme que é o Manage ou Simulate 2025/2026.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">06</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20%C3%81rvore%20Itens%20Revit." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Navisworks e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · Árvore Itens Revit v0.2.0 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>
