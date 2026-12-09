@@ -30,7 +30,7 @@ const PRODUCTS = [
     installer: "wel-spda/WellTec3D_WelSpda_Setup_v1.4.0.exe",
     version: "1.4.0",
     manual: "manuais/wel-spda.html",
-    stage: "breve"
+    stage: "pronto"
   },
   {
     id: "roda-cabos",
