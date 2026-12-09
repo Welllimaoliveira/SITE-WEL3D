@@ -82,7 +82,7 @@ const PRODUCTS = [
     installer: "arvore-itens-revit/WellTec3D_ArvoreItensRevit_Setup_v0.2.0.exe",
     version: "0.2.0",
     manual: "manuais/arvore-itens-revit.html",
-    stage: "breve"
+    stage: "pronto"
   },
   {
     id: "extrator-e3d",
