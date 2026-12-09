@@ -115,6 +115,100 @@ const TOOLS = [
     ]
   },
   {
+    id: "wel-spda",
+    name: "WEL SPDA",
+    tag: "REVIT · SPDA · NBR 5419",
+    icon: "wel-spda.svg",
+    video: null,
+    version: "1.4.0",
+    programas: "Revit",
+    resumo: "Projete o sistema de proteção contra descargas atmosféricas direto no Revit: malha de captação automática, captores, descidas, anel de aterramento, simulação da esfera rolante, folha de proteção e memorial de cálculo, seguindo a NBR 5419.",
+    meta: ["Revit 2025 e 2026", "NBR 5419", "Versão 1.4.0"],
+    ondeAtiva: "um comando da aba WEL SPDA",
+    ondeDias: "a ferramenta fica liberada e o teste já está contando.",
+    sections: [
+      {
+        id: "requisitos", title: "Requisitos",
+        html: `<ul>
+          <li>Autodesk <b>Revit 2025 ou 2026</b>.</li>
+          <li>Um projeto com <b>pelo menos um tipo de eletroduto</b> carregado (de preferência \"com conexões\"). Os condutores do SPDA são eletrodutos: a ferramenta cria sozinha os tipos <code>SPDA - Captação</code>, <code>SPDA - Descida</code> e <code>SPDA - Aterramento</code> a partir dele.</li>
+          <li>Para o memorial em PDF: Microsoft Edge instalado (padrão do Windows). Sem ele, o memorial sai em HTML.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>`
+      },
+      {
+        id: "instalacao", title: "Instalação",
+        html: step([
+          "Feche o Revit.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WelSpda_Setup_v1.4.0.exe</code>.",
+          "Conclua a instalação (ela serve para o Revit 2025 e 2026 ao mesmo tempo).",
+          "Abra o Revit. Na primeira vez ele pergunta se carrega o add-in WEL SPDA: clique em <b>Sempre carregar</b>.",
+          "Aparece a aba <b>WEL SPDA</b> com os painéis Projeto, Captação, Descidas, Aterramento, Proteção, Documentação, Verificação e Seleção."
+        ])
+      },
+      {
+        id: "fluxo", title: "Fluxo recomendado",
+        html: step([
+          "<b>Configurar</b>: escolha a classe de proteção (I a IV), o material, os diâmetros, o nível do terreno e a profundidade e o afastamento do anel. Fica gravado no próprio modelo.",
+          "<b>Malha Automática</b>: clique na cobertura/laje plana. Cria o perímetro e a malha interna com o vão máximo da classe (5, 10, 15 ou 20 m).",
+          "<b>Distribuir Descidas</b>: clique na cobertura. Cria descidas nos cantos e intermediárias respeitando o espaçamento da classe.",
+          "<b>Anel de Aterramento</b> e <b>Ligar ao Anel</b>: cria o anel enterrado em volta do prédio e liga a base de cada descida a ele. Depois, <b>Caixas de Inspeção</b> e <b>Hastes</b>.",
+          "<b>Esfera Rolante</b> ou <b>Simulação Total</b>: confira o que está protegido (verde/azul) e o que está exposto (vermelho). Complete com captores onde precisar.",
+          "<b>Verificar Malha</b>: confere vão, espaçamento entre descidas, pontas soltas e continuidade.",
+          "<b>Folha de Proteção</b> e <b>Memorial de Cálculo</b>: gere a documentação para entregar."
+        ])
+      },
+      {
+        id: "uso", title: "Botões da aba WEL SPDA",
+        html: `
+          <h3>Projeto e captação</h3>
+          ${table(["Botão", "O que faz"], [
+            ["Configurar", "Classe de proteção (NBR 5419), material, diâmetros, nível do terreno, profundidade e afastamento do anel."],
+            ["Malha Automática", "Clique numa cobertura/laje plana: cria o condutor de perímetro e a malha interna, alinhada com a maior aresta do prédio."],
+            ["Linha em Condutor", "Converte linhas de modelo (retas ou arcos) em condutores de captação, descida ou aterramento, com cotovelo nos cantos. As linhas são apagadas."],
+            ["Captor Franklin", "Clique onde fica o pé do mastro: cria o mastro com a altura configurada e desenha a zona de proteção dele. Repete até Esc."],
+            ["Mini-captores", "Coloca minicaptores (terminais aéreos) sobre os condutores de captação, nas pontas e intermediários até o espaçamento configurado."]
+          ])}
+          <h3>Descidas e aterramento</h3>
+          ${table(["Botão", "O que faz"], [
+            ["Descida", "Clique num ponto do condutor de captação: cria a descida vertical até a cota do anel. Repete até Esc."],
+            ["Distribuir Descidas", "Cria descidas em todos os cantos e intermediárias, sem passar do espaçamento máximo da classe."],
+            ["Anel de Aterramento", "Clique na laje/cobertura que define o contorno: cria o anel enterrado com o afastamento e a profundidade configurados."],
+            ["Ligar ao Anel", "Liga a base de cada descida ao ponto mais próximo do anel."],
+            ["Caixas de Inspeção", "Coloca uma caixa de inspeção no pé de cada descida que ainda não tem."],
+            ["Hastes", "Crava uma haste no pé de cada descida que ainda não tem (comprimento em Configurar)."]
+          ])}
+          <h3>Proteção (esfera rolante)</h3>
+          ${table(["Botão", "O que faz"], [
+            ["Área de Proteção", "Prévia rápida: desenha a cúpula verde formada pelos condutores de captação e protetores naturais."],
+            ["Protetores Naturais", "Marca partes metálicas do modelo ou de vínculos (telha metálica, platibanda, guarda-corpo, mastro) que funcionam como captação natural."],
+            ["Zona do Captor", "Desenha o volume protegido em volta de captores grandes (mastro, Franklin, haste) e passa a contá-los como captação."],
+            ["Esfera Rolante", "Escolha o prédio: pinta de verde (protegido), azul (protegido pela malha na cobertura) ou vermelho (exposto) e desenha a cúpula."],
+            ["Simulação Total", "Roda a esfera rolante e abre uma vista 3D sombreada com o resultado."],
+            ["Mostrar/Ocultar", "Liga e desliga, na vista ativa, tudo o que a simulação desenhou."],
+            ["Apagar Simulação", "Apaga o mapa de proteção, a superfície da esfera e a vista 3D da simulação."]
+          ])}
+          <h3>Documentação, verificação e seleção</h3>
+          ${table(["Botão", "O que faz"], [
+            ["Proteção na Vista", "Desenha a proteção na vista aberta com linhas de detalhe: contorno em planta, perfil da esfera em corte ou elevação."],
+            ["Folha de Proteção", "Cria os cortes longitudinal e transversal pelo centro do prédio, desenha a proteção e monta uma folha com os dois."],
+            ["Memorial de Cálculo", "Gera o memorial (NBR 5419-3): critérios, materiais, captação, descidas, aterramento, esfera rolante, verificação e quantitativo."],
+            ["Verificar Malha", "Confere vão da malha, espaçamento entre descidas, pontas soltas e continuidade. Os condutores com problema ficam selecionados."],
+            ["Pontas Soltas / Ligar Pontas", "Seleciona condutores que terminam sem tocar em outro e liga cada ponta ao condutor mais próximo (até 1 m)."],
+            ["Quantitativo", "Metros de condutor por função, conexões, descidas e caixas. Pode salvar em CSV."],
+            ["Selecionar SPDA", "Seleciona por função: captação, descidas, aterramento ou tudo, com as conexões."]
+          ])}
+          ${note("Classes de proteção", "Vão máximo da malha: 5 m (classe I), 10 m (II), 15 m (III) e 20 m (IV). O raio da esfera rolante e o espaçamento das descidas também seguem a classe escolhida em Configurar.")}`
+      }
+    ],
+    faq: [
+      ["\"Carregue um tipo de eletroduto\"", "O projeto não tem nenhum tipo de eletroduto. Carregue um (de preferência com conexões) e rode o comando de novo."],
+      ["A malha não foi criada na cobertura", "A Malha Automática precisa de uma cobertura ou laje plana. Em telhados inclinados, desenhe linhas de modelo e use Linha em Condutor."],
+      ["A esfera rolante ficou lenta", "Em modelos grandes a simulação leva alguns minutos. Use Área de Proteção para uma prévia rápida e rode a Simulação Total no fim."],
+      ["Quero apagar o que a simulação desenhou", "Use Apagar Simulação. Para só esconder, use Mostrar/Ocultar."]
+    ]
+  },
+  {
     id: "roda-cabos",
     name: "Roda Cabos",
     tag: "NAVISWORKS · ROTEAMENTO DE CABOS",
@@ -360,7 +454,7 @@ const TOOLS = [
 // Pagina --------------------------------------------------------------------
 function render(t) {
   const sections = [
-    { id: "video", title: "Vídeo de demonstração", html: `<video controls preload="metadata"><source src="../assets/videos/${t.video}" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>` },
+    ...(t.video ? [{ id: "video", title: "Vídeo de demonstração", html: `<video controls preload="metadata"><source src="../assets/videos/${t.video}" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>` }] : []),
     ...t.sections,
     secaoAtivacao(t),
     { id: "duvidas", title: "Problemas comuns", html: faq(t.faq) },

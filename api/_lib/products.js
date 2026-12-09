@@ -20,6 +20,19 @@ const PRODUCTS = [
     stage: "pronto"
   },
   {
+    id: "wel-spda",
+    line: "revit",
+    name: "WEL SPDA",
+    platform: "REVIT · SPDA · NBR 5419",
+    summary: "Projete o SPDA no Revit: malha de captação automática, captores, descidas, anel de aterramento, esfera rolante, folha de proteção e memorial de cálculo pela NBR 5419.",
+    icon: "assets/plugin-icons/wel-spda.svg",
+    video: null,
+    installer: "wel-spda/WellTec3D_WelSpda_Setup_v1.4.0.exe",
+    version: "1.4.0",
+    manual: "manuais/wel-spda.html",
+    stage: "breve"
+  },
+  {
     id: "roda-cabos",
     line: "navisworks",
     name: "Roda Cabos",

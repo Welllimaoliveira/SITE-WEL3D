@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta WEL SPDA da WellTec3D: instalação, ativação e uso.">
+  <title>Manual WEL SPDA | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/wel-spda.svg" alt=""></div>
+        <div>
+          <small>MANUAL · REVIT · SPDA · NBR 5419</small>
+          <h1>WEL SPDA</h1>
+          <p>Projete o sistema de proteção contra descargas atmosféricas direto no Revit: malha de captação automática, captores, descidas, anel de aterramento, simulação da esfera rolante, folha de proteção e memorial de cálculo, seguindo a NBR 5419.</p>
+          <div class="manual-meta"><span>Revit 2025 e 2026</span><span>NBR 5419</span><span>Versão 1.4.0</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=wel-spda">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#fluxo">Fluxo recomendado</a>
+          <a href="#uso">Botões da aba WEL SPDA</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="requisitos">
+          <h2><span class="num">01</span>Requisitos</h2>
+          <ul>
+          <li>Autodesk <b>Revit 2025 ou 2026</b>.</li>
+          <li>Um projeto com <b>pelo menos um tipo de eletroduto</b> carregado (de preferência "com conexões"). Os condutores do SPDA são eletrodutos: a ferramenta cria sozinha os tipos <code>SPDA - Captação</code>, <code>SPDA - Descida</code> e <code>SPDA - Aterramento</code> a partir dele.</li>
+          <li>Para o memorial em PDF: Microsoft Edge instalado (padrão do Windows). Sem ele, o memorial sai em HTML.</li>
+          <li>Internet no momento da ativação. Não precisa de administrador.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">02</span>Instalação</h2>
+          <ol class="manual-steps"><li>Feche o Revit.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_WelSpda_Setup_v1.4.0.exe</code>.</li><li>Conclua a instalação (ela serve para o Revit 2025 e 2026 ao mesmo tempo).</li><li>Abra o Revit. Na primeira vez ele pergunta se carrega o add-in WEL SPDA: clique em <b>Sempre carregar</b>.</li><li>Aparece a aba <b>WEL SPDA</b> com os painéis Projeto, Captação, Descidas, Aterramento, Proteção, Documentação, Verificação e Seleção.</li></ol>
+        </section>
+        <section id="fluxo">
+          <h2><span class="num">03</span>Fluxo recomendado</h2>
+          <ol class="manual-steps"><li><b>Configurar</b>: escolha a classe de proteção (I a IV), o material, os diâmetros, o nível do terreno e a profundidade e o afastamento do anel. Fica gravado no próprio modelo.</li><li><b>Malha Automática</b>: clique na cobertura/laje plana. Cria o perímetro e a malha interna com o vão máximo da classe (5, 10, 15 ou 20 m).</li><li><b>Distribuir Descidas</b>: clique na cobertura. Cria descidas nos cantos e intermediárias respeitando o espaçamento da classe.</li><li><b>Anel de Aterramento</b> e <b>Ligar ao Anel</b>: cria o anel enterrado em volta do prédio e liga a base de cada descida a ele. Depois, <b>Caixas de Inspeção</b> e <b>Hastes</b>.</li><li><b>Esfera Rolante</b> ou <b>Simulação Total</b>: confira o que está protegido (verde/azul) e o que está exposto (vermelho). Complete com captores onde precisar.</li><li><b>Verificar Malha</b>: confere vão, espaçamento entre descidas, pontas soltas e continuidade.</li><li><b>Folha de Proteção</b> e <b>Memorial de Cálculo</b>: gere a documentação para entregar.</li></ol>
+        </section>
+        <section id="uso">
+          <h2><span class="num">04</span>Botões da aba WEL SPDA</h2>
+          <h3>Projeto e captação</h3>
+          <table class="manual-table"><thead><tr><th>Botão</th><th>O que faz</th></tr></thead><tbody><tr><td>Configurar</td><td>Classe de proteção (NBR 5419), material, diâmetros, nível do terreno, profundidade e afastamento do anel.</td></tr><tr><td>Malha Automática</td><td>Clique numa cobertura/laje plana: cria o condutor de perímetro e a malha interna, alinhada com a maior aresta do prédio.</td></tr><tr><td>Linha em Condutor</td><td>Converte linhas de modelo (retas ou arcos) em condutores de captação, descida ou aterramento, com cotovelo nos cantos. As linhas são apagadas.</td></tr><tr><td>Captor Franklin</td><td>Clique onde fica o pé do mastro: cria o mastro com a altura configurada e desenha a zona de proteção dele. Repete até Esc.</td></tr><tr><td>Mini-captores</td><td>Coloca minicaptores (terminais aéreos) sobre os condutores de captação, nas pontas e intermediários até o espaçamento configurado.</td></tr></tbody></table>
+          <h3>Descidas e aterramento</h3>
+          <table class="manual-table"><thead><tr><th>Botão</th><th>O que faz</th></tr></thead><tbody><tr><td>Descida</td><td>Clique num ponto do condutor de captação: cria a descida vertical até a cota do anel. Repete até Esc.</td></tr><tr><td>Distribuir Descidas</td><td>Cria descidas em todos os cantos e intermediárias, sem passar do espaçamento máximo da classe.</td></tr><tr><td>Anel de Aterramento</td><td>Clique na laje/cobertura que define o contorno: cria o anel enterrado com o afastamento e a profundidade configurados.</td></tr><tr><td>Ligar ao Anel</td><td>Liga a base de cada descida ao ponto mais próximo do anel.</td></tr><tr><td>Caixas de Inspeção</td><td>Coloca uma caixa de inspeção no pé de cada descida que ainda não tem.</td></tr><tr><td>Hastes</td><td>Crava uma haste no pé de cada descida que ainda não tem (comprimento em Configurar).</td></tr></tbody></table>
+          <h3>Proteção (esfera rolante)</h3>
+          <table class="manual-table"><thead><tr><th>Botão</th><th>O que faz</th></tr></thead><tbody><tr><td>Área de Proteção</td><td>Prévia rápida: desenha a cúpula verde formada pelos condutores de captação e protetores naturais.</td></tr><tr><td>Protetores Naturais</td><td>Marca partes metálicas do modelo ou de vínculos (telha metálica, platibanda, guarda-corpo, mastro) que funcionam como captação natural.</td></tr><tr><td>Zona do Captor</td><td>Desenha o volume protegido em volta de captores grandes (mastro, Franklin, haste) e passa a contá-los como captação.</td></tr><tr><td>Esfera Rolante</td><td>Escolha o prédio: pinta de verde (protegido), azul (protegido pela malha na cobertura) ou vermelho (exposto) e desenha a cúpula.</td></tr><tr><td>Simulação Total</td><td>Roda a esfera rolante e abre uma vista 3D sombreada com o resultado.</td></tr><tr><td>Mostrar/Ocultar</td><td>Liga e desliga, na vista ativa, tudo o que a simulação desenhou.</td></tr><tr><td>Apagar Simulação</td><td>Apaga o mapa de proteção, a superfície da esfera e a vista 3D da simulação.</td></tr></tbody></table>
+          <h3>Documentação, verificação e seleção</h3>
+          <table class="manual-table"><thead><tr><th>Botão</th><th>O que faz</th></tr></thead><tbody><tr><td>Proteção na Vista</td><td>Desenha a proteção na vista aberta com linhas de detalhe: contorno em planta, perfil da esfera em corte ou elevação.</td></tr><tr><td>Folha de Proteção</td><td>Cria os cortes longitudinal e transversal pelo centro do prédio, desenha a proteção e monta uma folha com os dois.</td></tr><tr><td>Memorial de Cálculo</td><td>Gera o memorial (NBR 5419-3): critérios, materiais, captação, descidas, aterramento, esfera rolante, verificação e quantitativo.</td></tr><tr><td>Verificar Malha</td><td>Confere vão da malha, espaçamento entre descidas, pontas soltas e continuidade. Os condutores com problema ficam selecionados.</td></tr><tr><td>Pontas Soltas / Ligar Pontas</td><td>Seleciona condutores que terminam sem tocar em outro e liga cada ponta ao condutor mais próximo (até 1 m).</td></tr><tr><td>Quantitativo</td><td>Metros de condutor por função, conexões, descidas e caixas. Pode salvar em CSV.</td></tr><tr><td>Selecionar SPDA</td><td>Seleciona por função: captação, descidas, aterramento ou tudo, com as conexões.</td></tr></tbody></table>
+          <div class="manual-note"><b>Classes de proteção</b>Vão máximo da malha: 5 m (classe I), 10 m (II), 15 m (III) e 20 m (IV). O raio da esfera rolante e o espaçamento das descidas também seguem a classe escolhida em Configurar.</div>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">05</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar um comando da aba WEL SPDA, aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: a ferramenta fica liberada e o teste já está contando.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">06</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>"Carregue um tipo de eletroduto"</summary><p>O projeto não tem nenhum tipo de eletroduto. Carregue um (de preferência com conexões) e rode o comando de novo.</p></details><details><summary>A malha não foi criada na cobertura</summary><p>A Malha Automática precisa de uma cobertura ou laje plana. Em telhados inclinados, desenhe linhas de modelo e use Linha em Condutor.</p></details><details><summary>A esfera rolante ficou lenta</summary><p>Em modelos grandes a simulação leva alguns minutos. Use Área de Proteção para uma prévia rápida e rode a Simulação Total no fim.</p></details><details><summary>Quero apagar o que a simulação desenhou</summary><p>Use Apagar Simulação. Para só esconder, use Mostrar/Ocultar.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">07</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20WEL%20SPDA." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Revit e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · WEL SPDA v1.4.0 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>
