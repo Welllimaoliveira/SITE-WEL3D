@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual da ferramenta Well Translation da WellTec3D: instalação, ativação e uso.">
+  <title>Manual Well Translation | WellTec3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body class="manual-page">
+  <!-- Gerado por scripts/build-manuais.js: edite la, nao aqui. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="WellTec3D - Início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>WELLTEC3D</strong><small>SOLUÇÕES EM DETALHAMENTO</small></span>
+    </a>
+    <a class="button button-small button-outline" href="../cliente.html">Área do cliente</a>
+  </header>
+
+  <main>
+    <section class="manual-hero">
+      <div class="container manual-hero-inner">
+        <div class="manual-icon" aria-hidden="true"><img src="../assets/plugin-icons/well-translation.png" alt=""></div>
+        <div>
+          <small>MANUAL · WINDOWS · TRADUÇÃO · IA</small>
+          <h1>Well Translation</h1>
+          <p>Tradutor que fica perto do relógio do Windows: traduz o texto que você seleciona em qualquer programa, corrige o inglês, lê texto de imagens e escreve com IA.</p>
+          <div class="manual-meta"><span>Windows 10 ou 11 (64 bits)</span><span>Funciona em qualquer programa</span><span>Versão 1.0.0</span></div>
+          <div class="manual-actions">
+            <a class="button button-primary" href="../teste-gratis.html?ferramenta=well-translation">Testar 14 dias grátis <span>↗</span></a>
+            <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container manual-layout">
+      <nav class="manual-toc" aria-label="Conteúdo do manual">
+        <strong>CONTEÚDO</strong>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacao">Instalação</a>
+          <a href="#uso">Como usar</a>
+          <a href="#ativacao">Ativação e licença</a>
+          <a href="#duvidas">Problemas comuns</a>
+          <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="manual-body">
+        <section id="requisitos">
+          <h2><span class="num">01</span>Requisitos</h2>
+          <ul>
+          <li><b>Windows 10 ou 11, 64 bits</b>.</li>
+          <li><b>.NET 10 Desktop Runtime</b> da Microsoft. Se não tiver, o instalador baixa e instala sozinho (pede permissão de administrador só nessa etapa).</li>
+          <li>Internet para traduzir e na ativação.</li>
+          <li>Opcional: chave do <b>Google Gemini</b> (tem plano grátis) ou do <b>Claude</b> para as funções de IA. Sem chave, a tradução usa os tradutores gratuitos.</li>
+        </ul>
+        </section>
+        <section id="instalacao">
+          <h2><span class="num">02</span>Instalação</h2>
+          <ol class="manual-steps"><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_WellTranslation_Setup_v1.0.0.exe</code>.</li><li>Se aparecer a etapa do .NET 10, confirme a instalação da Microsoft e aguarde.</li><li>Escolha se quer atalho na Área de Trabalho e se o programa abre junto com o Windows.</li><li>Ao abrir pela primeira vez, ative com a chave do seu teste. Depois o ícone fica perto do relógio.</li></ol>
+        </section>
+        <section id="uso">
+          <h2><span class="num">03</span>Como usar</h2>
+          <table class="manual-table"><thead><tr><th>Função</th><th>Como fazer</th></tr></thead><tbody><tr><td>Traduzir o que está selecionado</td><td>Selecione o texto em qualquer programa e aperte <b>Ctrl+C duas vezes</b>. A tradução aparece na hora.</td></tr><tr><td>Lápis</td><td>Ao selecionar um texto aparece um <b>lápis</b>; clique nele para abrir a <b>Escrita com IA</b> (revisão, reescrever, resumo, tom profissional, amigável ou conciso).</td></tr><tr><td>Texto dentro de imagem</td><td>Aperte <b>Ctrl+Alt+I</b> (ou "Capturar a tela e traduzir"), marque a área da tela e o texto é lido e traduzido.</td></tr><tr><td>Janela Traduzir</td><td>Digite ou cole o texto, escolha o idioma e clique em Traduzir. Botões para ouvir, copiar e substituir.</td></tr><tr><td>Inglês corrigido</td><td>Se você escrever em inglês com erro, aparece a <b>frase certa</b> junto da tradução.</td></tr><tr><td>Histórico</td><td>Todas as traduções e textos da IA ficam salvos e podem ser pesquisados.</td></tr></tbody></table>
+          <h3>Ajustes</h3>
+          <table class="manual-table"><thead><tr><th>Ajuste</th><th>O que faz</th></tr></thead><tbody><tr><td>De onde vem a tradução</td><td>Automático, Google, Microsoft, MyMemory, Lingva, DeepL ou LibreTranslate, ou IA (Gemini/Claude).</td></tr><tr><td>Qual IA usar</td><td>Google Gemini ou Claude da Anthropic, com a sua chave. A chave fica guardada criptografada só no seu computador.</td></tr><tr><td>Programas sem o lápis</td><td>Lista de programas em que o lápis não aparece (ex.: AutoCAD, Revit, Navisworks).</td></tr><tr><td>Atalho da captura</td><td>Troque o atalho de capturar a tela.</td></tr><tr><td>Abrir com o Windows</td><td>Deixa o programa sempre pronto perto do relógio.</td></tr></tbody></table>
+          <div class="manual-note"><b>Privacidade</b>O texto que você traduz vai para o serviço de tradução ou IA escolhido nos Ajustes. As chaves e o histórico ficam só no seu computador.</div>
+        </section>
+        <section id="ativacao">
+          <h2><span class="num">04</span>Ativação e licença</h2>
+          <p>Na primeira vez que você usar o Well Translation (logo ao abrir), aparece a janela <b>Ative sua ferramenta</b>.</p>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: o Well Translation abre perto do relógio e o teste já está contando.</li></ol>
+      <h3>Como funciona o teste grátis</h3>
+      <ul>
+        <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
+        <li>A chave de teste vale para <b>1 computador</b>. Cada computador tem direito a um teste por ferramenta.</li>
+        <li>A ferramenta confere a licença pela internet e continua funcionando por até <b>3 dias sem internet</b>.</li>
+        <li>No fim do teste ela é bloqueada automaticamente, <b>sem nenhuma cobrança</b>. Para continuar, adquira a licença pela Área do Cliente ou pelo WhatsApp: a mesma chave passa a valer como licença paga.</li>
+        <li>Em rede com proxy ou firewall, peça para liberar o acesso a <code>https://weltec3d-site.vercel.app</code>.</li>
+        <li>Para trocar de computador, fale com o suporte.</li>
+      </ul>
+        </section>
+        <section id="duvidas">
+          <h2><span class="num">05</span>Problemas comuns</h2>
+          <div class="manual-faq"><details><summary>Ctrl+C duas vezes não traduz</summary><p>Confira em Ajustes se "Traduzir com Ctrl+C duas vezes" está ligado e se o programa está aberto (ícone perto do relógio).</p></details><details><summary>A IA diz que a chave foi recusada</summary><p>Confira a chave do Gemini ou do Claude em Ajustes e clique em Testar.</p></details><details><summary>O lápis atrapalha em algum programa</summary><p>Coloque o nome do programa em "Programas sem o lápis" nos Ajustes.</p></details><details><summary>O instalador parou no .NET 10</summary><p>Instale o ".NET Desktop Runtime 10" pelo site da Microsoft e rode o instalador de novo.</p></details></div>
+        </section>
+        <section id="suporte">
+          <h2><span class="num">06</span>Suporte</h2>
+          <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20Well%20Translation." target="_blank" rel="noopener">(41) 98433-0694</a></li>
+        <li>E-mail: <a href="mailto:welltec3d@outlook.com">welltec3d@outlook.com</a></li>
+        <li>Área do Cliente: <a href="../cliente.html">https://weltec3d-site.vercel.app/cliente.html</a></li>
+      </ul>
+      <p>Ao pedir ajuda, informe a versão do Windows e, se possível, mande um print da mensagem.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container">WellTec3D · Well Translation v1.0.0 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+  </footer>
+</body>
+</html>

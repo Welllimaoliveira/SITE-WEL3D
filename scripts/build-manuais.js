@@ -510,6 +510,66 @@ const TOOLS = [
       ["Anexei um arquivo e ele não aparece", "Clique em Atualizar."],
       ["O comando não aparece em Add-Ins", "Feche o Navisworks por completo e abra de novo. Confirme que é o Manage ou Simulate 2025/2026."]
     ]
+  },
+  {
+    id: "well-translation",
+    name: "Well Translation",
+    tag: "WINDOWS · TRADUÇÃO · IA",
+    icon: "well-translation.png",
+    video: null,
+    version: "1.0.0",
+    programas: "Windows",
+    resumo: "Tradutor que fica perto do relógio do Windows: traduz o texto que você seleciona em qualquer programa, corrige o inglês, lê texto de imagens e escreve com IA.",
+    meta: ["Windows 10 ou 11 (64 bits)", "Funciona em qualquer programa", "Versão 1.0.0"],
+    ondeAtiva: "o Well Translation (logo ao abrir)",
+    ondeDias: "o Well Translation abre perto do relógio e o teste já está contando.",
+    sections: [
+      {
+        id: "requisitos", title: "Requisitos",
+        html: `<ul>
+          <li><b>Windows 10 ou 11, 64 bits</b>.</li>
+          <li><b>.NET 10 Desktop Runtime</b> da Microsoft. Se não tiver, o instalador baixa e instala sozinho (pede permissão de administrador só nessa etapa).</li>
+          <li>Internet para traduzir e na ativação.</li>
+          <li>Opcional: chave do <b>Google Gemini</b> (tem plano grátis) ou do <b>Claude</b> para as funções de IA. Sem chave, a tradução usa os tradutores gratuitos.</li>
+        </ul>`
+      },
+      {
+        id: "instalacao", title: "Instalação",
+        html: step([
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WellTranslation_Setup_v1.0.0.exe</code>.",
+          "Se aparecer a etapa do .NET 10, confirme a instalação da Microsoft e aguarde.",
+          "Escolha se quer atalho na Área de Trabalho e se o programa abre junto com o Windows.",
+          "Ao abrir pela primeira vez, ative com a chave do seu teste. Depois o ícone fica perto do relógio."
+        ])
+      },
+      {
+        id: "uso", title: "Como usar",
+        html: `
+          ${table(["Função", "Como fazer"], [
+            ["Traduzir o que está selecionado", "Selecione o texto em qualquer programa e aperte <b>Ctrl+C duas vezes</b>. A tradução aparece na hora."],
+            ["Lápis", "Ao selecionar um texto aparece um <b>lápis</b>; clique nele para abrir a <b>Escrita com IA</b> (revisão, reescrever, resumo, tom profissional, amigável ou conciso)."],
+            ["Texto dentro de imagem", "Aperte <b>Ctrl+Alt+I</b> (ou \"Capturar a tela e traduzir\"), marque a área da tela e o texto é lido e traduzido."],
+            ["Janela Traduzir", "Digite ou cole o texto, escolha o idioma e clique em Traduzir. Botões para ouvir, copiar e substituir."],
+            ["Inglês corrigido", "Se você escrever em inglês com erro, aparece a <b>frase certa</b> junto da tradução."],
+            ["Histórico", "Todas as traduções e textos da IA ficam salvos e podem ser pesquisados."]
+          ])}
+          <h3>Ajustes</h3>
+          ${table(["Ajuste", "O que faz"], [
+            ["De onde vem a tradução", "Automático, Google, Microsoft, MyMemory, Lingva, DeepL ou LibreTranslate, ou IA (Gemini/Claude)."],
+            ["Qual IA usar", "Google Gemini ou Claude da Anthropic, com a sua chave. A chave fica guardada criptografada só no seu computador."],
+            ["Programas sem o lápis", "Lista de programas em que o lápis não aparece (ex.: AutoCAD, Revit, Navisworks)."],
+            ["Atalho da captura", "Troque o atalho de capturar a tela."],
+            ["Abrir com o Windows", "Deixa o programa sempre pronto perto do relógio."]
+          ])}
+          ${note("Privacidade", "O texto que você traduz vai para o serviço de tradução ou IA escolhido nos Ajustes. As chaves e o histórico ficam só no seu computador.")}`
+      }
+    ],
+    faq: [
+      ["Ctrl+C duas vezes não traduz", "Confira em Ajustes se \"Traduzir com Ctrl+C duas vezes\" está ligado e se o programa está aberto (ícone perto do relógio)."],
+      ["A IA diz que a chave foi recusada", "Confira a chave do Gemini ou do Claude em Ajustes e clique em Testar."],
+      ["O lápis atrapalha em algum programa", "Coloque o nome do programa em \"Programas sem o lápis\" nos Ajustes."],
+      ["O instalador parou no .NET 10", "Instale o \".NET Desktop Runtime 10\" pelo site da Microsoft e rode o instalador de novo."]
+    ]
   }
 ];
 

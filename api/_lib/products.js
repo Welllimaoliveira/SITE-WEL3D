@@ -107,12 +107,26 @@ const PRODUCTS = [
     installer: null,
     version: "beta",
     stage: "beta"
+  },
+  {
+    id: "well-translation",
+    line: "windows",
+    name: "Well Translation",
+    platform: "WINDOWS · TRADUÇÃO · IA",
+    summary: "Tradutor que fica perto do relógio: selecione um texto em qualquer programa e traduza com Ctrl+C duas vezes, corrija o inglês, capture texto de imagens e escreva com IA (Gemini ou Claude).",
+    icon: "assets/plugin-icons/well-translation.png",
+    video: null,
+    installer: "well-translation/WellTec3D_WellTranslation_Setup_v1.0.0.exe",
+    version: "1.0.0",
+    manual: "manuais/well-translation.html",
+    stage: "breve"
   }
 ];
 
 const LINES = {
   revit: { name: "Linha Revit", tag: "REVIT" },
-  navisworks: { name: "Navis Suite", tag: "NAVISWORKS" }
+  navisworks: { name: "Navis Suite", tag: "NAVISWORKS" },
+  windows: { name: "Apps para Windows", tag: "WINDOWS" }
 };
 
 function findProduct(id) {
