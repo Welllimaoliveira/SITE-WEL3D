@@ -119,7 +119,7 @@ const PRODUCTS = [
     installer: "well-translation/WellTec3D_WellTranslation_Setup_v1.0.0.exe",
     version: "1.0.0",
     manual: "manuais/well-translation.html",
-    stage: "breve"
+    stage: "pronto"
   }
 ];
 
