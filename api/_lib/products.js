@@ -134,7 +134,7 @@ function findProduct(id) {
 }
 
 function publicProduct(product) {
-  const { installer, ...rest } = product;
+  const { installer, sha256, size, notes, ...rest } = product;
   return { ...rest, hasInstaller: Boolean(installer) };
 }
 

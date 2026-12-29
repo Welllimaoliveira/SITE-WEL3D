@@ -3,9 +3,12 @@ const { findProduct } = require("./_lib/products");
 const { fail, onlyMethods, query, sessionCustomerId, handle } = require("./_lib/http");
 const { store } = require("./_lib/store");
 const { effectiveStatus } = require("./_lib/licenses");
+const { handleUpdate } = require("./_lib/update");
 
 module.exports = handle(async (req, res) => {
-  if (!onlyMethods(req, res, ["GET"])) return;
+  if (!onlyMethods(req, res, ["GET", "POST"])) return;
+  if (req.method === "POST") return handleUpdate(req, res, store()); // atualizacao automatica dos programas
+
   const customerId = sessionCustomerId(req);
   if (!customerId) return fail(res, 401, "Entre na Área do Cliente para baixar.");
 
