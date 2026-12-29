@@ -22,7 +22,7 @@ async function handleUpdate(req, res, db) {
   if (!product.installer || !product.sha256) return send(res, 200, { ok: true, available: false });
 
   // Sem o arquivo no bucket nao ha atualizacao (ex.: site publicado antes do upload).
-  const url = await db.signedDownloadUrl(product.installer, 900);
+  const url = await db.signedDownloadUrl(product.installer, 900, product.fileName);
   if (!url) return send(res, 200, { ok: true, available: false });
 
   const update = signPayload({

@@ -17,9 +17,9 @@ const nl = texto.includes("\r\n") ? "\r\n" : "\n";
 const ini = texto.indexOf(`id: "${id}"`);
 if (ini < 0) throw new Error("Produto nao encontrado: " + id);
 const fim = texto.indexOf("\n  }", ini);
-let bloco = texto.slice(ini, fim).replace(/\r?\n    (sha256|size|notes): .*/g, "");
+let bloco = texto.slice(ini, fim).replace(/\r?\n    (sha256|size|notes|fileName): .*/g, "");
 const pasta = (bloco.match(/installer: "([^"]*)\/[^"]*"/) || [])[1] || id;
-bloco = bloco.replace(/installer: .*?,(\r?\n)/, `installer: "${pasta}/${path.basename(exe)}",$1`)
+bloco = bloco.replace(/installer: "[^"]*",[^\r\n]*(\r?\n)/, `installer: "${pasta}/${path.basename(exe)}",$1`)
   .replace(/version: "[^"]*",/, () => [
     `version: "${versao}",`,
     `    sha256: "${crypto.createHash("sha256").update(bytes).digest("hex")}",`,

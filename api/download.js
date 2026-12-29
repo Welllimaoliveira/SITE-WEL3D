@@ -22,7 +22,7 @@ module.exports = handle(async (req, res) => {
   }
   if (!product.installer) return fail(res, 404, "O instalador desta ferramenta está em preparação. Avisaremos por e-mail.");
 
-  const url = await db.signedDownloadUrl(product.installer, 300);
+  const url = await db.signedDownloadUrl(product.installer, 300, product.fileName);
   if (!url) return fail(res, 404, "Instalador indisponível no momento. Fale com a WellTec3D pelo WhatsApp.");
 
   res.statusCode = 302;

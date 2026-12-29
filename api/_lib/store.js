@@ -101,7 +101,7 @@ const supabaseStore = {
     const rows = await sb(`licenses?id=${eq(id)}`, { method: "PATCH", body: patch, prefer: "return=representation" });
     return rows[0];
   },
-  async signedDownloadUrl(objectPath, expiresIn = 300) {
+  async signedDownloadUrl(objectPath, expiresIn = 300, downloadName = null) {
     const response = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/${BUCKET}/${objectPath.split("/").map(encodeURIComponent).join("/")}`, {
       method: "POST",
       headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
@@ -111,7 +111,7 @@ const supabaseStore = {
     const data = await response.json();
     const signed = data.signedURL || data.signedUrl;
     if (!signed) return null;
-    const fileName = objectPath.split("/").pop();
+    const fileName = downloadName || objectPath.split("/").pop();
     return `${SUPABASE_URL}/storage/v1${signed}&download=${encodeURIComponent(fileName)}`;
   }
 };
