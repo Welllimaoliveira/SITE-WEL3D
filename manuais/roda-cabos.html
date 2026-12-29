@@ -29,7 +29,7 @@
           <small>MANUAL · NAVISWORKS · ROTEAMENTO DE CABOS</small>
           <h1>Roda Cabos</h1>
           <p>Calcule a rota de cada cabo pela infraestrutura do modelo (leitos, eletrocalhas, eletrodutos e conexões) a partir da planilha de cabos, com comprimento, folga e gravação do resultado de volta na planilha.</p>
-          <div class="manual-meta"><span>Navisworks Manage/Simulate 2025 e 2026</span><span>Planilha Excel .xlsx</span><span>Versão 1.1.8</span></div>
+          <div class="manual-meta"><span>Navisworks Manage/Simulate 2025 e 2026</span><span>Planilha Excel .xlsx</span><span>Versão 1.1.9</span></div>
           <div class="manual-actions">
             <a class="button button-primary" href="../teste-gratis.html?ferramenta=roda-cabos">Testar 14 dias grátis <span>↗</span></a>
             <button class="button button-small button-outline" type="button" onclick="window.print()">Salvar em PDF / imprimir</button>
@@ -48,6 +48,7 @@
           <a href="#uso">Como usar</a>
           <a href="#config">Configuração avançada</a>
           <a href="#ativacao">Ativação e licença</a>
+          <a href="#atualizacao">Atualizações</a>
           <a href="#duvidas">Problemas comuns</a>
           <a href="#suporte">Suporte</a>
       </nav>
@@ -67,7 +68,7 @@
         </section>
         <section id="instalacao">
           <h2><span class="num">03</span>Instalação</h2>
-          <ol class="manual-steps"><li>Feche o Navisworks.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_RodaCabos_Setup_v1.1.8.exe</code>.</li><li>Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).</li><li>Abra o Navisworks: aparece a aba <b>Roda Cabos</b> com o botão <b>WELL_CABLE_ROUTING</b>, que abre o painel.</li></ol>
+          <ol class="manual-steps"><li>Feche o Navisworks.</li><li>Baixe o instalador na <a href="../cliente.html">Área do Cliente</a> e execute <code>WellTec3D_RodaCabos_Setup_v1.1.9.exe</code>.</li><li>Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).</li><li>Abra o Navisworks: aparece a aba <b>Roda Cabos</b> com o botão <b>WELL_CABLE_ROUTING</b>, que abre o painel.</li></ol>
         </section>
         <section id="planilha">
           <h2><span class="num">04</span>Planilha de cabos</h2>
@@ -93,7 +94,7 @@
         <section id="ativacao">
           <h2><span class="num">07</span>Ativação e licença</h2>
           <p>Na primeira vez que você usar o Roda Cabos, aparece a janela <b>Ative sua ferramenta</b>.</p>
-      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: o cabeçalho do painel mostra <code>WellTec3D · v1.1.8</code> e os dias restantes do teste.</li></ol>
+      <ol class="manual-steps"><li>Entre na <a href="../cliente.html">Área do Cliente</a> com o seu e-mail e copie a chave da ferramenta (formato <code>WT3D-XXXX-XXXX-XXXX-XXXX</code>) no botão <b>Copiar</b>.</li><li>Cole a chave na janela e clique em <b>ATIVAR</b>. Se a chave já estiver copiada, ela aparece preenchida.</li><li>Pronto: o cabeçalho do painel mostra <code>WellTec3D · v1.1.9</code> e os dias restantes do teste.</li></ol>
       <h3>Como funciona o teste grátis</h3>
       <ul>
         <li><b>14 dias</b> com todas as funções liberadas, contados a partir da confirmação do seu e-mail.</li>
@@ -104,12 +105,21 @@
         <li>Para trocar de computador, fale com o suporte.</li>
       </ul>
         </section>
+        <section id="atualizacao">
+          <h2><span class="num">08</span>Atualizações</h2>
+          <p>A partir da versão 1.1.9, a ferramenta avisa quando sai uma versão nova. Você não precisa baixar nada: o aviso aparece no canto da tela.</p>
+      <ul>
+        <li><b>Atualizar ao fechar</b>: continue trabalhando. A versão nova é instalada quando você fechar todas as janelas do Navisworks.</li>
+        <li><b>Agora não</b>: o aviso volta outro dia.</li>
+      </ul>
+      <p>A atualização precisa de internet e de licença ou teste ativo. Quem tem uma versão anterior precisa baixar esta uma vez pela <a href="../cliente.html">Área do Cliente</a>.</p>
+        </section>
         <section id="duvidas">
-          <h2><span class="num">08</span>Problemas comuns</h2>
+          <h2><span class="num">09</span>Problemas comuns</h2>
           <div class="manual-faq"><details><summary>A rota não fecha (sem caminho)</summary><p>Veja na aba Infraestrutura se há peças soltas. Use 🔗 Conectar para ligar trechos que não se encostam no modelo, ou confira se o nível de tensão dos leitos bate com o do gate.</p></details><details><summary>O painel diz "Modelo não lido"</summary><p>Clique em ⟳ Ler Modelo. Repita sempre que anexar ou atualizar arquivos no Navisworks.</p></details><details><summary>Calculei e a planilha não mudou</summary><p>O cálculo fica como "Calculado (não salvo)" até você clicar em 💾 Salvar na planilha. Feche a planilha no Excel antes de salvar.</p></details><details><summary>O botão não aparece</summary><p>Feche o Navisworks por completo e abra de novo. Confirme que é o Manage ou Simulate 2025/2026.</p></details></div>
         </section>
         <section id="suporte">
-          <h2><span class="num">09</span>Suporte</h2>
+          <h2><span class="num">10</span>Suporte</h2>
           <p>Dúvida, erro ou sugestão de melhoria? Fale direto com quem desenvolve a ferramenta.</p>
       <ul>
         <li>WhatsApp: <a href="https://wa.me/5541984330694?text=Ol%C3%A1%20Wellinson%2C%20preciso%20de%20ajuda%20com%20a%20ferramenta%20Roda%20Cabos." target="_blank" rel="noopener">(41) 98433-0694</a></li>
@@ -123,7 +133,7 @@
   </main>
 
   <footer class="manual-footer">
-    <div class="container">WellTec3D · Roda Cabos v1.1.8 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
+    <div class="container">WellTec3D · Roda Cabos v1.1.9 · <a href="../index.html">weltec3d-site.vercel.app</a></div>
   </footer>
 </body>
 </html>

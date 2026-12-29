@@ -36,6 +36,22 @@ function secaoAtivacao(t) {
   };
 }
 
+function secaoAtualizacao(t) {
+  const app = t.id === "well-translation";
+  return {
+    id: "atualizacao", title: "Atualizações",
+    html: `
+      <p>A partir da versão ${t.version}, a ferramenta avisa quando sai uma versão nova. Você não precisa baixar nada: o aviso aparece no canto da tela.</p>
+      <ul>
+        ${app
+          ? "<li><b>Atualizar agora</b>: o programa fecha, atualiza em alguns segundos e abre de novo. Seus ajustes, a chave da IA e o histórico continuam.</li>"
+          : "<li><b>Atualizar ao fechar</b>: continue trabalhando. A versão nova é instalada quando você fechar todas as janelas do " + t.programas + ".</li>"}
+        <li><b>Agora não</b>: o aviso volta outro dia.</li>
+      </ul>
+      <p>A atualização precisa de internet e de licença ou teste ativo. Quem tem uma versão anterior precisa baixar esta uma vez pela <a href="../cliente.html">Área do Cliente</a>.</p>`
+  };
+}
+
 function secaoSuporte(t) {
   return {
     id: "suporte", title: "Suporte",
@@ -58,10 +74,10 @@ const TOOLS = [
     tag: "REVIT · C# · ORGANIZAÇÃO DE PROJETO",
     icon: "arvore-projeto.png",
     video: "arvore-projeto.mp4",
-    version: "1.1.0",
+    version: "1.1.1",
     programas: "Revit",
     resumo: "Veja todas as famílias do projeto organizadas por disciplina, com cada elemento identificado pelo TAG. Busque, selecione e dê zoom em qualquer item sem caçar no modelo.",
-    meta: ["Revit 2025 e 2026", "Requer pyRevit", "Versão 1.1.0"],
+    meta: ["Revit 2025 e 2026", "Requer pyRevit", "Versão 1.1.1"],
     ondeAtiva: "a Árvore do Projeto",
     ondeDias: "o título da janela da Árvore do Projeto mostra quantos dias faltam no teste.",
     sections: [
@@ -78,7 +94,7 @@ const TOOLS = [
         id: "instalacao", title: "Instalação",
         html: step([
           "Feche o Revit.",
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ArvoreProjeto_Setup_v1.1.1.exe</code>.",
           "Mantenha o caminho padrão e conclua a instalação.",
           "Abra o Revit e um projeto.",
           "Na faixa do pyRevit, abra a aba <b>Weltec3D</b>, painel <b>Automacao</b>, e clique em <b>Árvore do Projeto</b>."
@@ -120,10 +136,10 @@ const TOOLS = [
     tag: "REVIT · SPDA · NBR 5419",
     icon: "wel-spda.svg",
     video: null,
-    version: "1.4.0",
+    version: "1.4.1",
     programas: "Revit",
     resumo: "Projete o sistema de proteção contra descargas atmosféricas direto no Revit: malha de captação automática, captores, descidas, anel de aterramento, simulação da esfera rolante, folha de proteção e memorial de cálculo, seguindo a NBR 5419.",
-    meta: ["Revit 2025 e 2026", "NBR 5419", "Versão 1.4.0"],
+    meta: ["Revit 2025 e 2026", "NBR 5419", "Versão 1.4.1"],
     ondeAtiva: "um comando da aba WEL SPDA",
     ondeDias: "a ferramenta fica liberada e o teste já está contando.",
     sections: [
@@ -140,7 +156,7 @@ const TOOLS = [
         id: "instalacao", title: "Instalação",
         html: step([
           "Feche o Revit.",
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WelSpda_Setup_v1.4.0.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WelSpda_Setup_v1.4.1.exe</code>.",
           "Conclua a instalação (ela serve para o Revit 2025 e 2026 ao mesmo tempo).",
           "Abra o Revit. Na primeira vez ele pergunta se carrega o add-in WEL SPDA: clique em <b>Sempre carregar</b>.",
           "Aparece a aba <b>WEL SPDA</b> com os painéis Projeto, Captação, Descidas, Aterramento, Proteção, Documentação, Verificação e Seleção."
@@ -214,12 +230,12 @@ const TOOLS = [
     tag: "NAVISWORKS · ROTEAMENTO DE CABOS",
     icon: "roda-cabos.png",
     video: "roda-cabos.mp4",
-    version: "1.1.8",
+    version: "1.1.9",
     programas: "Navisworks",
     resumo: "Calcule a rota de cada cabo pela infraestrutura do modelo (leitos, eletrocalhas, eletrodutos e conexões) a partir da planilha de cabos, com comprimento, folga e gravação do resultado de volta na planilha.",
-    meta: ["Navisworks Manage/Simulate 2025 e 2026", "Planilha Excel .xlsx", "Versão 1.1.8"],
+    meta: ["Navisworks Manage/Simulate 2025 e 2026", "Planilha Excel .xlsx", "Versão 1.1.9"],
     ondeAtiva: "o Roda Cabos",
-    ondeDias: "o cabeçalho do painel mostra <code>WellTec3D · v1.1.8</code> e os dias restantes do teste.",
+    ondeDias: "o cabeçalho do painel mostra <code>WellTec3D · v1.1.9</code> e os dias restantes do teste.",
     sections: [
       {
         id: "requisitos", title: "Requisitos",
@@ -234,7 +250,7 @@ const TOOLS = [
         id: "instalacao", title: "Instalação",
         html: step([
           "Feche o Navisworks.",
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_RodaCabos_Setup_v1.1.8.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_RodaCabos_Setup_v1.1.9.exe</code>.",
           "Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).",
           "Abra o Navisworks: aparece a aba <b>Roda Cabos</b> com o botão <b>WELL_CABLE_ROUTING</b>, que abre o painel."
         ])
@@ -309,10 +325,10 @@ const TOOLS = [
     tag: "NAVISWORKS · AUTOCAD · DXF",
     icon: "exportar-dwg.png",
     video: "draw-2d.mp4",
-    version: "1.2.10",
+    version: "1.2.11",
     programas: "Navisworks e do AutoCAD",
     resumo: "Gere vistas 2D limpas do modelo (planta, elevações, isométricas e câmera) e mande direto para o AutoCAD ou salve em DXF. Inclui envio da seleção 3D para o CAD e exportação de coordenadas.",
-    meta: ["Navisworks Manage/Simulate 2025 e 2026", "AutoCAD 2023 a 2026", "Versão 1.2.10"],
+    meta: ["Navisworks Manage/Simulate 2025 e 2026", "AutoCAD 2023 a 2026", "Versão 1.2.11"],
     ondeAtiva: "o Draw 2D (painel, Sel. 3D > CAD ou Exportar Coordenadas)",
     ondeDias: "a ferramenta fica liberada e o teste já está contando.",
     sections: [
@@ -328,7 +344,7 @@ const TOOLS = [
         id: "instalacao", title: "Instalação",
         html: step([
           "Feche o Navisworks e o AutoCAD.",
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_Draw2D_Setup_v1.2.10.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_Draw2D_Setup_v1.2.11.exe</code>.",
           "Conclua a instalação. Ela coloca o Draw 2D no Navisworks 2025/2026 e o importador que leva os desenhos ao AutoCAD.",
           "Abra o Navisworks: no menu <b>Add-Ins</b> aparecem <b>Draw 2D</b>, <b>Sel. 3D &gt; CAD</b> e <b>Exportar Coordenadas</b>."
         ])
@@ -384,10 +400,10 @@ const TOOLS = [
     tag: "NAVISWORKS · REVIT · C#",
     icon: "revit-navisworks.png",
     video: "enviando-geometria-revit.mp4",
-    version: "1.2.8",
+    version: "1.2.9",
     programas: "Navisworks e do Revit",
     resumo: "Envie geometria, linhas de rota, estruturas, instrumentos e pontos do Navisworks direto para o projeto Revit aberto, sem remodelar. E mande a seleção do Revit de volta para o Navisworks.",
-    meta: ["Navisworks 2025 e 2026", "Revit 2025 e 2026", "Versão 1.2.8"],
+    meta: ["Navisworks 2025 e 2026", "Revit 2025 e 2026", "Versão 1.2.9"],
     ondeAtiva: "um botão do ModelFlow no Navisworks",
     ondeDias: "a ferramenta fica liberada e o teste já está contando.",
     sections: [
@@ -404,7 +420,7 @@ const TOOLS = [
         id: "instalacao", title: "Instalação",
         html: `${step([
           "Feche o Revit e o Navisworks (o instalador avisa se algum estiver aberto).",
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ModelFlow_Setup_v1.2.8.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ModelFlow_Setup_v1.2.9.exe</code>.",
           "Conclua a instalação. Ela coloca o ModelFlow no Navisworks 2025/2026 e o add-in no Revit 2025/2026.",
           "No Navisworks aparece a aba <b>ModelFlow_WellTec3D</b>. No Revit, a aba <b>Suplementos (Add-Ins)</b> ganha o painel <b>ModelFlow</b>.",
           "Na primeira vez que abrir o Revit, ele pergunta se carrega o add-in: clique em <b>Sempre carregar</b>."
@@ -455,10 +471,10 @@ const TOOLS = [
     tag: "NAVISWORKS · C#",
     icon: "buscador-elementos.png",
     video: null,
-    version: "0.2.0",
+    version: "0.2.1",
     programas: "Navisworks",
     resumo: "Encontre no Navisworks qualquer item que veio do Revit: a lista agrupa por família e disciplina, mostra cada elemento pelo TAG e seleciona ou dá zoom direto no modelo.",
-    meta: ["Navisworks Manage/Simulate 2025 e 2026", "Modelos exportados do Revit", "Versão 0.2.0"],
+    meta: ["Navisworks Manage/Simulate 2025 e 2026", "Modelos exportados do Revit", "Versão 0.2.1"],
     ondeAtiva: "a Árvore Itens Revit",
     ondeDias: "a janela da ferramenta abre e o teste já está contando.",
     sections: [
@@ -474,7 +490,7 @@ const TOOLS = [
         id: "instalacao", title: "Instalação",
         html: step([
           "Feche o Navisworks.",
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ArvoreItensRevit_Setup_v0.2.0.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_ArvoreItensRevit_Setup_v0.2.1.exe</code>.",
           "Conclua a instalação (ela serve para o Navisworks 2025 e 2026 ao mesmo tempo).",
           "Abra o Navisworks e o modelo. No menu <b>Add-Ins</b>, clique em <b>Árvore Itens Revit</b>."
         ])
@@ -517,10 +533,10 @@ const TOOLS = [
     tag: "WINDOWS · TRADUÇÃO · IA",
     icon: "well-translation.png",
     video: null,
-    version: "1.0.1",
+    version: "1.0.2",
     programas: "Windows",
     resumo: "Tradutor que fica perto do relógio do Windows: traduz o texto que você seleciona em qualquer programa, corrige o inglês, lê texto de imagens e escreve com IA.",
-    meta: ["Windows 10 ou 11 (64 bits)", "Funciona em qualquer programa", "Versão 1.0.1"],
+    meta: ["Windows 10 ou 11 (64 bits)", "Funciona em qualquer programa", "Versão 1.0.2"],
     ondeAtiva: "o Well Translation (logo ao abrir)",
     ondeDias: "o Well Translation abre perto do relógio e o teste já está contando.",
     sections: [
@@ -536,7 +552,7 @@ const TOOLS = [
       {
         id: "instalacao", title: "Instalação",
         html: step([
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WellTranslation_Setup_v1.0.1.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WellTranslation_Setup_v1.0.2.exe</code>.",
           "Se aparecer a etapa do .NET 10, confirme a instalação da Microsoft e aguarde.",
           "Escolha se quer atalho na Área de Trabalho e se o programa abre junto com o Windows.",
           "Ao abrir pela primeira vez, ative com a chave do seu teste. Depois o ícone fica perto do relógio."
@@ -591,6 +607,7 @@ function render(t) {
     ...(t.video ? [{ id: "video", title: "Vídeo de demonstração", html: `<video controls preload="metadata"><source src="../assets/videos/${t.video}" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>` }] : []),
     ...t.sections,
     secaoAtivacao(t),
+    secaoAtualizacao(t),
     { id: "duvidas", title: "Problemas comuns", html: faq(t.faq) },
     secaoSuporte(t)
   ];
