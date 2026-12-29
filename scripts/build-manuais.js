@@ -517,10 +517,10 @@ const TOOLS = [
     tag: "WINDOWS · TRADUÇÃO · IA",
     icon: "well-translation.png",
     video: null,
-    version: "1.0.0",
+    version: "1.0.1",
     programas: "Windows",
     resumo: "Tradutor que fica perto do relógio do Windows: traduz o texto que você seleciona em qualquer programa, corrige o inglês, lê texto de imagens e escreve com IA.",
-    meta: ["Windows 10 ou 11 (64 bits)", "Funciona em qualquer programa", "Versão 1.0.0"],
+    meta: ["Windows 10 ou 11 (64 bits)", "Funciona em qualquer programa", "Versão 1.0.1"],
     ondeAtiva: "o Well Translation (logo ao abrir)",
     ondeDias: "o Well Translation abre perto do relógio e o teste já está contando.",
     sections: [
@@ -536,11 +536,23 @@ const TOOLS = [
       {
         id: "instalacao", title: "Instalação",
         html: step([
-          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WellTranslation_Setup_v1.0.0.exe</code>.",
+          "Baixe o instalador na <a href=\"../cliente.html\">Área do Cliente</a> e execute <code>WellTec3D_WellTranslation_Setup_v1.0.1.exe</code>.",
           "Se aparecer a etapa do .NET 10, confirme a instalação da Microsoft e aguarde.",
           "Escolha se quer atalho na Área de Trabalho e se o programa abre junto com o Windows.",
           "Ao abrir pela primeira vez, ative com a chave do seu teste. Depois o ícone fica perto do relógio."
         ])
+      },
+      {
+        id: "chave-gemini", title: "Como criar a chave grátis do Gemini",
+        html: `<p>Para <b>traduzir</b> você não precisa de chave. Ela só é necessária para a <b>Escrita com IA</b> (Revisão, Resumo, Amigável, Profissional, Conciso e Gerador de texto). Basta fazer uma vez.</p>
+          ${step([
+            "No Well Translation, abra <b>Ajustes</b>. Enquanto não houver chave, o passo a passo aparece no topo da tela.",
+            "Clique em <b>Abrir o site do Gemini</b> (ou acesse <a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener\">aistudio.google.com/apikey</a>), entre com a sua conta Google e aceite os termos.",
+            "Conta nova já pode vir com uma chave pronta na lista. Se não tiver, clique em <b>Create API key</b> (Criar chave de API). Copie a chave inteira.",
+            "Volte ao Well Translation e clique em <b>Colar chave e testar</b>. Quando aparecer <b>Funcionando!</b>, a IA está liberada."
+          ])}
+          ${note("Não compartilhe a sua chave", "Ela funciona como uma senha. Se alguém tiver acesso, apague a chave no site do Gemini e crie outra.")}
+          ${note("Plano grátis do Google", "Tem limite de pedidos por minuto e por dia. Nele, o Google pode usar os textos enviados para melhorar os produtos dele: não envie textos sigilosos nem dados pessoais. O Google exige 18 anos ou mais.", true)}`
       },
       {
         id: "uso", title: "Como usar",
@@ -566,7 +578,7 @@ const TOOLS = [
     ],
     faq: [
       ["Ctrl+C duas vezes não traduz", "Confira em Ajustes se \"Traduzir com Ctrl+C duas vezes\" está ligado e se o programa está aberto (ícone perto do relógio)."],
-      ["A IA diz que a chave foi recusada", "Confira a chave do Gemini ou do Claude em Ajustes e clique em Testar."],
+      ["A IA diz que a chave foi recusada", "Se você acabou de criar a chave do Gemini, espere 1 minuto e clique em Testar de novo. Se continuar, copie a chave inteira outra vez e use Colar chave e testar, em Ajustes."],
       ["O lápis atrapalha em algum programa", "Coloque o nome do programa em \"Programas sem o lápis\" nos Ajustes."],
       ["O instalador parou no .NET 10", "Instale o \".NET Desktop Runtime 10\" pelo site da Microsoft e rode o instalador de novo."]
     ]

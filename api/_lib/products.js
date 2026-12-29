@@ -116,8 +116,8 @@ const PRODUCTS = [
     summary: "Tradutor que fica perto do relógio: selecione um texto em qualquer programa e traduza com Ctrl+C duas vezes, corrija o inglês, capture texto de imagens e escreva com IA (Gemini ou Claude).",
     icon: "assets/plugin-icons/well-translation.png",
     video: null,
-    installer: "well-translation/WellTec3D_WellTranslation_Setup_v1.0.0.exe",
-    version: "1.0.0",
+    installer: "well-translation/WellTec3D_WellTranslation_Setup_v1.0.1.exe",
+    version: "1.0.1",
     manual: "manuais/well-translation.html",
     stage: "pronto"
   }
