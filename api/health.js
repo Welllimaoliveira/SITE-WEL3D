@@ -79,7 +79,7 @@ module.exports = handle(async (req, res) => {
         const nomes = itens.map((f) => f.name);
         const achado = itens.find((f) => f.name === arquivo);
         const info = (f) => `${f.name}${f.metadata?.size ? ` · ${f.metadata.size} bytes` : ""}${f.updated_at ? ` · ${f.updated_at.slice(0, 16).replace("T", " ")} UTC` : ""}`;
-        out.instaladores[product.id] = achado ? `ok (${info(achado)})` : `FALTA ${product.installer} (na pasta: ${itens.map(info).join(", ") || "nada"})`;
+        out.instaladores[product.id] = achado ? `ok (${info(achado)})${itens.length > 1 ? ` · outros na pasta: ${itens.filter((f) => f !== achado).map(info).join(", ")}` : ""}` : `FALTA ${product.installer} (na pasta: ${itens.map(info).join(", ") || "nada"})`;
       } catch (error) {
         out.instaladores[product.id] = `sem conexao: ${error.cause?.code || error.message}`;
       }

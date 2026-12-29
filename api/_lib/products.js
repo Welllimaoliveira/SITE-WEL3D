@@ -14,8 +14,12 @@ const PRODUCTS = [
     summary: "Organize e navegue por vistas, folhas e estrutura do projeto em uma árvore dedicada.",
     icon: "assets/plugin-icons/arvore-projeto.png",
     video: "assets/videos/arvore-projeto.mp4",
-    installer: "arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe",
-    version: "1.1.0",
+    installer: "arvore-projeto/WellTec3D_ArvoreProjeto_Setup_v1.1.0.exe", // conteudo da v1.1.1: no Supabase foi substituido mantendo o nome
+    fileName: "WellTec3D_ArvoreProjeto_Setup_v1.1.1.exe",
+    version: "1.1.1",
+    sha256: "8ae0faefbb3d50510ffb8db5f88a08d5b4cab7253c3e94a9740ca1312a838df5",
+    size: 2130847,
+    notes: "Agora a ferramenta avisa e se atualiza sozinha.",
     manual: "manuais/arvore-projeto.html",
     stage: "pronto"
   },
