@@ -81,6 +81,11 @@
             el("img", { src: product.icon, alt: "" }),
             el("div", {}, el("small", {}, product.platform), el("strong", {}, product.name)))
         : el("span", { class: "selected-empty" }, "Selecione uma ferramenta ao lado"));
+
+      // Versao do Revit/Navisworks nao faz sentido para apps que rodam direto no Windows.
+      const softwareField = document.getElementById("software-field");
+      softwareField.hidden = product?.line === "windows";
+      if (softwareField.hidden) form.elements.software.value = "";
     }
 
     function pick(product) {
